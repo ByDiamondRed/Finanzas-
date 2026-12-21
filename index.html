@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,24 +15,24 @@
            ========================================== */
         :root {
             --bg-main: #0b1120;
-            --bg-card: #131c31;
-            --bg-card-elevated: #19243d;
+            --bg-card: #111827;
+            --bg-card-2: #1e293b;
             --bg-input: #090e1a;
-            --border-subtle: #1e293b;
+            --border-subtle: #1f2937;
             --border-strong: #334155;
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             --emerald: #10b981;
-            --emerald-bg: rgba(16, 185, 129, 0.14);
+            --emerald-bg: rgba(16, 185, 129, 0.15);
             --sky: #38bdf8;
-            --sky-bg: rgba(56, 189, 248, 0.14);
+            --sky-bg: rgba(56, 189, 248, 0.15);
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.15);
             --amber: #f59e0b;
             --amber-bg: rgba(245, 158, 11, 0.16);
-            --red: #ef4444;
-            --red-bg: rgba(239, 68, 68, 0.14);
-            --indigo: #818cf8;
-            --indigo-bg: rgba(129, 140, 248, 0.15);
+            --purple: #a855f7;
+            --purple-bg: rgba(168, 85, 247, 0.16);
             --radius-lg: 18px;
             --radius-md: 12px;
             --radius-sm: 8px;
@@ -47,13 +46,14 @@
         }
 
         html, body {
+            margin: 0;
+            padding: 0;
+            height: auto;
+            min-height: 100%;
             background-color: var(--bg-main);
             color: var(--text-primary);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.4;
-            min-height: 100%;
-            margin: 0;
-            padding: 0;
             overflow-x: hidden;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -71,7 +71,7 @@
             border: none;
             background: none;
             color: inherit;
-            transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.1s ease, opacity 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
 
         button:active {
@@ -85,7 +85,7 @@
             background-color: var(--bg-input);
             border: 1px solid var(--border-strong);
             border-radius: var(--radius-md);
-            padding: 12px 14px;
+            padding: 11px 14px;
             font-size: 15px;
             width: 100%;
             min-height: 46px;
@@ -97,13 +97,8 @@
             border-color: var(--sky);
         }
 
-        input[type="number"]::-webkit-inner-spin-button,
-        input[type="number"]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        input[type="number"] {
-            -moz-appearance: textfield;
+        .num {
+            font-variant-numeric: tabular-nums;
         }
 
         /* ==========================================
@@ -120,21 +115,19 @@
             display: flex;
             flex-direction: column;
             position: relative;
-            border-left: 1px solid rgba(30, 41, 59, 0.5);
-            border-right: 1px solid rgba(30, 41, 59, 0.5);
         }
 
         /* ==========================================
-           CABECERA FIJA
+           CABECERA FIJA SUPERIOR
            ========================================== */
         .app-header {
             position: sticky;
             top: 0;
-            z-index: 40;
-            background: rgba(11, 17, 32, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-subtle);
+            z-index: 30;
+            background: rgba(11, 17, 32, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-strong);
             padding: 12px 16px 10px;
         }
 
@@ -153,14 +146,13 @@
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
             background: linear-gradient(135deg, #10b981, #059669);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
             flex-shrink: 0;
         }
 
@@ -174,7 +166,6 @@
         .brand-sub {
             font-size: 11px;
             color: var(--text-secondary);
-            font-weight: 500;
         }
 
         .btn-refresh {
@@ -182,13 +173,13 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            background: var(--bg-card-elevated);
+            background: var(--bg-card-2);
             border: 1px solid var(--border-strong);
             color: var(--emerald);
             font-size: 12px;
             font-weight: 700;
             padding: 0 12px;
-            min-height: 40px;
+            min-height: 44px;
             border-radius: 12px;
             white-space: nowrap;
         }
@@ -207,7 +198,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Barra de tasas + brecha */
         .rates-bar {
             display: grid;
             grid-template-columns: 1fr 1fr auto;
@@ -217,9 +207,9 @@
 
         .rate-pill {
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             border-radius: 12px;
-            padding: 8px 10px;
+            padding: 7px 10px;
             min-height: 44px;
             display: flex;
             flex-direction: column;
@@ -229,15 +219,14 @@
 
         .rate-pill:active {
             border-color: var(--sky);
-            background: var(--bg-card-elevated);
+            background: var(--bg-card-2);
         }
 
         .rate-label {
             font-size: 10px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 0.03em;
         }
 
         .rate-val {
@@ -252,7 +241,7 @@
 
         .brecha-pill {
             background: var(--amber-bg);
-            border: 1px solid rgba(245, 158, 11, 0.4);
+            border: 1px solid rgba(245, 158, 11, 0.45);
             border-radius: 12px;
             padding: 6px 10px;
             min-height: 44px;
@@ -268,7 +257,6 @@
             font-weight: 700;
             text-transform: uppercase;
             color: #fcd34d;
-            letter-spacing: 0.04em;
         }
 
         .brecha-pill-val {
@@ -279,44 +267,13 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .rate-val.bcv { color: var(--sky); }
-        .rate-val.usdt { color: var(--amber); }
-
-        .brecha-pill {
-            background: var(--amber-bg);
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            border-radius: 12px;
-            padding: 6px 10px;
-            min-height: 44px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .brecha-pill-label {
-            font-size: 9px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #fcd34d;
-            letter-spacing: 0.04em;
-        }
-
-        .brecha-pill-val {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--amber);
-            white-space: nowrap;
-        }
-
         .rates-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             margin-top: 6px;
             font-size: 10px;
             color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         /* ==========================================
@@ -331,22 +288,16 @@
 
         .tab-panel {
             display: none;
-            animation: fadeSlide 0.18s ease-out;
         }
 
         .tab-panel.active {
             display: block;
         }
 
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-stack {
+        .stack {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         .section-title {
@@ -362,23 +313,21 @@
         }
 
         /* ==========================================
-           TARJETAS
+           TARJETAS Y PATRIMONIO
            ========================================== */
         .card {
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             border-radius: var(--radius-lg);
             padding: 16px;
         }
 
         .hero-card {
-            background: linear-gradient(145deg, #16223b 0%, #0f172a 100%);
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: linear-gradient(145deg, #16223b 0%, #111827 100%);
+            border: 1px solid rgba(56, 189, 248, 0.3);
             border-radius: 20px;
             padding: 18px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
 
         .hero-header {
@@ -393,14 +342,13 @@
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             color: var(--text-secondary);
         }
 
-        .hero-brecha-badge {
+        .hero-brecha {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
             padding: 4px 10px;
             border-radius: 999px;
             background: var(--amber-bg);
@@ -408,10 +356,11 @@
             color: #fbbf24;
             font-size: 11px;
             font-weight: 800;
+            font-variant-numeric: tabular-nums;
         }
 
         .hero-main-val {
-            font-size: 30px;
+            font-size: 28px;
             font-weight: 800;
             letter-spacing: -0.02em;
             color: #ffffff;
@@ -422,7 +371,7 @@
         .hero-main-val span {
             font-size: 14px;
             font-weight: 700;
-            color: var(--amber);
+            color: var(--emerald);
             margin-left: 4px;
         }
 
@@ -434,14 +383,14 @@
 
         .hero-sub-box {
             background: rgba(11, 17, 32, 0.65);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             border-radius: 12px;
             padding: 10px 12px;
         }
 
         .hero-sub-label {
             font-size: 10px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-secondary);
             text-transform: uppercase;
         }
@@ -450,11 +399,11 @@
             font-size: 15px;
             font-weight: 800;
             margin-top: 2px;
-            color: #ffffff;
             font-variant-numeric: tabular-nums;
         }
 
         .hero-sub-val.bcv { color: var(--sky); }
+        .hero-sub-val.usdt { color: var(--amber); }
 
         /* Cuadrícula de 4 fuentes */
         .accounts-grid {
@@ -463,7 +412,7 @@
             gap: 12px;
         }
 
-        @media (max-width: 360px) {
+        @media (max-width: 350px) {
             .accounts-grid {
                 grid-template-columns: 1fr;
             }
@@ -471,19 +420,19 @@
 
         .account-card {
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             border-radius: 16px;
-            padding: 14px;
+            padding: 13px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 10px;
         }
 
-        .account-card.bnc { border-top: 3px solid var(--indigo); }
+        .account-card.bnc { border-top: 3px solid var(--sky); }
         .account-card.bdv { border-top: 3px solid var(--red); }
         .account-card.binance { border-top: 3px solid var(--amber); }
-        .account-card.efectivo { border-top: 3px solid var(--emerald); }
+        .account-card.efectivo { border-top: 3px solid var(--purple); }
 
         .account-top {
             display: flex;
@@ -504,11 +453,11 @@
             font-weight: 600;
         }
 
-        .btn-icon-edit {
-            width: 34px;
-            height: 34px;
+        .btn-edit-bal {
+            min-width: 36px;
+            min-height: 36px;
             border-radius: 10px;
-            background: var(--bg-card-elevated);
+            background: var(--bg-card-2);
             border: 1px solid var(--border-strong);
             color: var(--text-secondary);
             display: flex;
@@ -531,12 +480,36 @@
             border-top: 1px solid var(--border-subtle);
             padding-top: 8px;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            gap: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .btn-cash-quick {
+            width: 100%;
+            min-height: 36px;
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: var(--purple-bg);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            color: #d8b4fe;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             gap: 4px;
+            text-align: center;
+        }
+
+        .btn-cash-quick.mode-bcv {
+            background: var(--sky-bg);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: var(--sky);
         }
 
         /* ==========================================
-           BOTONES Y CONTROLES
+           BOTONES Y SELECTORES
            ========================================== */
         .btn-primary {
             width: 100%;
@@ -550,7 +523,6 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
         }
 
         .btn-amber {
@@ -558,7 +530,7 @@
             min-height: 48px;
             border-radius: 14px;
             background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #1e1b4b;
+            color: #1f1300;
             font-size: 14px;
             font-weight: 800;
             display: flex;
@@ -567,15 +539,14 @@
             gap: 8px;
         }
 
-        .btn-danger {
+        .btn-red {
             width: 100%;
-            min-height: 46px;
+            min-height: 48px;
             border-radius: 14px;
-            background: var(--red-bg);
-            border: 1px solid rgba(239, 68, 68, 0.45);
-            color: #fca5a5;
-            font-size: 13px;
-            font-weight: 700;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -586,7 +557,7 @@
             width: 100%;
             min-height: 46px;
             border-radius: 14px;
-            background: var(--bg-card-elevated);
+            background: var(--bg-card-2);
             border: 1px solid var(--border-strong);
             color: var(--text-primary);
             font-size: 13px;
@@ -597,23 +568,38 @@
             gap: 8px;
         }
 
-        /* Selector segmentado */
+        .btn-danger-outline {
+            width: 100%;
+            min-height: 46px;
+            border-radius: 14px;
+            background: var(--red-bg);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
         .segmented {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 6px;
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             border-radius: 14px;
             padding: 5px;
         }
 
         .seg-btn {
-            min-height: 40px;
+            min-height: 44px;
             border-radius: 10px;
             font-size: 13px;
             font-weight: 700;
             color: var(--text-secondary);
+            padding: 6px 8px;
         }
 
         .seg-btn.active-emerald {
@@ -621,17 +607,27 @@
             color: #022c22;
         }
 
-        .seg-btn.active-amber {
-            background: var(--amber);
-            color: #1f1300;
-        }
-
         .seg-btn.active-red {
             background: var(--red);
             color: #ffffff;
         }
 
-        /* Selector de modalidad arbitraje */
+        .seg-btn.active-amber {
+            background: var(--amber);
+            color: #1f1300;
+        }
+
+        .seg-btn.active-sky {
+            background: var(--sky);
+            color: #082f49;
+        }
+
+        .seg-btn.active-purple {
+            background: var(--purple);
+            color: #ffffff;
+        }
+
+        /* Arbitraje tarjetas */
         .arb-modes {
             display: flex;
             flex-direction: column;
@@ -640,11 +636,12 @@
 
         .arb-mode-card {
             width: 100%;
+            min-height: 60px;
             text-align: left;
-            padding: 14px;
+            padding: 13px 14px;
             border-radius: 14px;
             background: var(--bg-card);
-            border: 2px solid var(--border-subtle);
+            border: 2px solid var(--border-strong);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -653,7 +650,7 @@
 
         .arb-mode-card.selected {
             border-color: var(--sky);
-            background: rgba(56, 189, 248, 0.1);
+            background: rgba(56, 189, 248, 0.12);
         }
 
         .arb-mode-title {
@@ -673,9 +670,52 @@
             font-weight: 800;
             padding: 6px 10px;
             border-radius: 10px;
-            background: var(--bg-card-elevated);
+            background: var(--bg-card-2);
             color: var(--emerald);
             white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Selector táctil de 4 fuentes en Movimientos */
+        .source-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .source-btn {
+            min-height: 56px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--bg-input);
+            border: 2px solid var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 2px;
+            text-align: left;
+        }
+
+        .source-btn-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .source-btn-cur {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .source-btn.selected {
+            border-color: var(--sky);
+            background: rgba(56, 189, 248, 0.14);
+        }
+
+        .source-btn.selected .source-btn-cur {
+            color: var(--sky);
         }
 
         /* Formularios */
@@ -697,19 +737,84 @@
             gap: 10px;
         }
 
+        .amount-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .amount-wrap input {
+            padding-right: 72px;
+            font-size: 18px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .amount-tag {
+            position: absolute;
+            right: 10px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--bg-card-2);
+            border: 1px solid var(--border-strong);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--sky);
+            pointer-events: none;
+        }
+
+        .conv-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--sky-bg);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 12px;
+            padding: 8px;
+            margin-top: 4px;
+        }
+
+        .conv-box select {
+            width: auto;
+            min-height: 40px;
+            padding: 6px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--sky);
+            flex-shrink: 0;
+        }
+
+        .conv-box input {
+            min-height: 40px;
+            padding: 6px 10px;
+            font-size: 14px;
+        }
+
+        .btn-conv {
+            min-height: 40px;
+            padding: 0 12px;
+            border-radius: 10px;
+            background: var(--sky);
+            color: #082f49;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
         .checkbox-row {
             display: flex;
             align-items: flex-start;
             gap: 10px;
             cursor: pointer;
-            padding: 6px 0;
+            padding: 4px 0;
         }
 
         .checkbox-row input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            min-height: 20px;
-            margin-top: 2px;
+            width: 22px;
+            height: 22px;
+            min-height: 22px;
+            margin-top: 1px;
             accent-color: var(--emerald);
             flex-shrink: 0;
         }
@@ -720,10 +825,10 @@
             line-height: 1.4;
         }
 
-        /* Resumen cálculo arbitraje */
+        /* Caja de cálculos */
         .calc-box {
             background: var(--bg-input);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             border-radius: 14px;
             padding: 14px;
             display: flex;
@@ -739,56 +844,27 @@
             gap: 8px;
         }
 
-        .calc-row-label { color: var(--text-secondary); }
-        .calc-row-val { font-weight: 700; color: #ffffff; text-align: right; font-variant-numeric: tabular-nums; }
+        .calc-label { color: var(--text-secondary); }
+        .calc-val { font-weight: 800; color: #ffffff; text-align: right; font-variant-numeric: tabular-nums; }
 
-        .profit-banner {
-            margin-top: 6px;
+        .profit-box {
+            margin-top: 4px;
             padding: 12px;
             border-radius: 12px;
             background: var(--emerald-bg);
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            border: 1px solid rgba(16, 185, 129, 0.4);
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
         }
 
-        .profit-banner.negative {
+        .profit-box.negative {
             background: var(--red-bg);
-            border-color: rgba(239, 68, 68, 0.4);
+            border-color: rgba(239, 68, 68, 0.45);
         }
 
-        /* Conversor rápido BCV -> Bs */
-        .bcv-conv-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--sky-bg);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 12px;
-            padding: 10px;
-            margin-top: 6px;
-        }
-
-        .bcv-conv-box input {
-            min-height: 38px;
-            padding: 6px 10px;
-            font-size: 14px;
-        }
-
-        .btn-conv-apply {
-            min-height: 38px;
-            padding: 0 12px;
-            border-radius: 10px;
-            background: var(--sky);
-            color: #082f49;
-            font-size: 12px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        /* Lista de movimientos */
+        /* Historial y filtros */
         .filters-row {
             display: flex;
             gap: 6px;
@@ -798,10 +874,10 @@
 
         .filter-chip {
             padding: 8px 14px;
-            min-height: 36px;
+            min-height: 40px;
             border-radius: 999px;
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             color: var(--text-secondary);
             font-size: 12px;
             font-weight: 700;
@@ -822,7 +898,7 @@
 
         .tx-item {
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             border-radius: 14px;
             padding: 12px 14px;
             display: flex;
@@ -836,11 +912,12 @@
             flex: 1;
         }
 
-        .tx-badges {
+        .tx-meta {
             display: flex;
             align-items: center;
             gap: 6px;
             margin-bottom: 4px;
+            flex-wrap: wrap;
         }
 
         .tx-badge {
@@ -851,9 +928,9 @@
             text-transform: uppercase;
         }
 
-        .tx-badge.arb { background: var(--indigo-bg); color: var(--indigo); }
         .tx-badge.ing { background: var(--emerald-bg); color: var(--emerald); }
         .tx-badge.egr { background: var(--red-bg); color: var(--red); }
+        .tx-badge.arb { background: var(--sky-bg); color: var(--sky); }
         .tx-badge.ven { background: var(--amber-bg); color: var(--amber); }
 
         .tx-date {
@@ -887,29 +964,33 @@
         .tx-amount {
             font-size: 14px;
             font-weight: 800;
+            font-variant-numeric: tabular-nums;
         }
 
         .btn-del-tx {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: rgba(239, 68, 68, 0.12);
+            min-width: 36px;
+            min-height: 36px;
+            border-radius: 10px;
+            background: var(--red-bg);
             color: #f87171;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 0 10px;
         }
 
         .empty-state {
             text-align: center;
-            padding: 28px 16px;
+            padding: 26px 16px;
             border-radius: 14px;
             border: 1px dashed var(--border-strong);
             color: var(--text-secondary);
             font-size: 13px;
         }
 
-        /* Interruptor (Switch) */
+        /* Switch */
         .switch-row {
             display: flex;
             align-items: center;
@@ -919,9 +1000,10 @@
 
         .switch {
             position: relative;
-            width: 48px;
+            width: 50px;
             height: 28px;
             flex-shrink: 0;
+            display: inline-block;
         }
 
         .switch input {
@@ -958,7 +1040,7 @@
         }
 
         .switch input:checked + .slider:before {
-            transform: translateX(20px);
+            transform: translateX(22px);
         }
 
         /* ==========================================
@@ -972,11 +1054,11 @@
             margin: 0 auto;
             width: 100%;
             max-width: 520px;
-            z-index: 40;
+            z-index: 30;
             background: rgba(11, 17, 32, 0.96);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid var(--border-subtle);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-strong);
             padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -1003,14 +1085,14 @@
         }
 
         /* ==========================================
-           MODALES (display: none ESTRICTO CERRADO)
+           MODALES (display: none ESTRICTO CERRADOS)
            ========================================== */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
             z-index: 50;
-            background: rgba(2, 6, 23, 0.78);
+            background: rgba(2, 6, 23, 0.8);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
             align-items: center;
@@ -1024,7 +1106,7 @@
 
         .modal-box {
             width: 100%;
-            max-width: 390px;
+            max-width: 400px;
             max-height: 85vh;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -1035,13 +1117,14 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
 
         .modal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
         }
 
         .modal-title {
@@ -1051,14 +1134,16 @@
         }
 
         .modal-close {
-            width: 34px;
-            height: 34px;
+            min-width: 36px;
+            min-height: 36px;
             border-radius: 10px;
-            background: var(--bg-card-elevated);
+            background: var(--bg-card-2);
             color: var(--text-secondary);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
         }
 
         .modal-actions {
@@ -1068,23 +1153,30 @@
             margin-top: 4px;
         }
 
-        /* Toast flotante (nunca bloquea clics) */
-        .toast {
-            display: none;
+        /* Toast flotante (NUNCA bloquea clics) */
+        .toast-container {
             position: fixed;
             top: 16px;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 0;
+            right: 0;
             z-index: 60;
+            display: flex;
+            justify-content: center;
+            padding: 0 16px;
+            pointer-events: none;
+        }
+
+        .toast {
+            display: none;
             background: #1e293b;
             border: 1px solid var(--emerald);
             color: #ffffff;
             padding: 10px 16px;
             border-radius: 14px;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            max-width: calc(100% - 32px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+            max-width: 460px;
             text-align: center;
             pointer-events: none;
         }
@@ -1106,7 +1198,7 @@
 <body>
     <div class="app-shell">
         <!-- ==========================================
-             CABECERA FIJA
+             CABECERA FIJA SUPERIOR
              ========================================== -->
         <header class="app-header">
             <div class="header-top">
@@ -1129,27 +1221,27 @@
                         <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
                         <path d="M16 16h5v5"/>
                     </svg>
-                    <span>Actualizar tasas</span>
+                    <span>Actualizar</span>
                 </button>
             </div>
 
             <div class="rates-bar">
-                <button type="button" id="btn-edit-bcv" class="rate-pill" title="Editar tasa BCV">
-                    <span class="rate-label">Tasa BCV ✎</span>
-                    <span id="header-bcv-val" class="rate-val bcv">0,00 Bs</span>
+                <button type="button" id="btn-edit-bcv" class="rate-pill">
+                    <span class="rate-label">BCV ✎</span>
+                    <span id="header-bcv" class="rate-val bcv">Bs 52.00</span>
                 </button>
-                <button type="button" id="btn-edit-usdt" class="rate-pill" title="Editar tasa USDT">
-                    <span class="rate-label">Tasa USDT ✎</span>
-                    <span id="header-usdt-val" class="rate-val usdt">0,00 Bs</span>
+                <button type="button" id="btn-edit-usdt" class="rate-pill">
+                    <span class="rate-label">USDT ✎</span>
+                    <span id="header-usdt" class="rate-val usdt">Bs 60.00</span>
                 </button>
-                <div class="brecha-pill" title="Diferencia porcentual entre USDT y BCV">
+                <div class="brecha-pill">
                     <span class="brecha-pill-label">Brecha</span>
-                    <span id="header-brecha-val" class="brecha-pill-val">+0.0%</span>
+                    <span id="header-brecha" class="brecha-pill-val">+15.4%</span>
                 </div>
             </div>
 
             <div class="rates-meta">
-                <span id="rates-timestamp">Toca BCV o USDT para editar manualmente</span>
+                <span id="rates-status">Toca BCV o USDT para editar manualmente</span>
             </div>
         </header>
 
@@ -1159,31 +1251,31 @@
         <main class="app-main">
             <!-- PESTAÑA 1: INICIO -->
             <section id="tab-inicio" class="tab-panel active">
-                <div class="section-stack">
+                <div class="stack">
                     <!-- Tarjeta Patrimonio Total -->
                     <div class="hero-card">
                         <div class="hero-header">
                             <span class="hero-label">Patrimonio Total (4 Fuentes)</span>
-                            <span id="hero-brecha-badge" class="hero-brecha-badge">Brecha: +0.0%</span>
+                            <span id="hero-brecha" class="hero-brecha">Brecha: +15.4%</span>
                         </div>
-                        <div id="total-usdt" class="hero-main-val">$0.00 <span>USDT</span></div>
+                        <div id="total-bs" class="hero-main-val">0.00 <span>Bs</span></div>
                         <div class="hero-grid">
-                            <div class="hero-sub-box">
-                                <div class="hero-sub-label">En Bolívares</div>
-                                <div id="total-bs" class="hero-sub-val">0,00 Bs</div>
-                            </div>
                             <div class="hero-sub-box">
                                 <div class="hero-sub-label">En Dólares BCV</div>
                                 <div id="total-bcv" class="hero-sub-val bcv">$0.00 BCV</div>
                             </div>
+                            <div class="hero-sub-box">
+                                <div class="hero-sub-label">En USDT</div>
+                                <div id="total-usdt" class="hero-sub-val usdt">$0.00 USDT</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Las 4 Fuentes de Dinero -->
+                    <!-- Cuadrícula de las 4 Fuentes -->
                     <div>
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                             <h2 style="font-size:14px; font-weight:800;">Mis 4 Fuentes de Dinero</h2>
-                            <span style="font-size:11px; color:var(--text-secondary);">Toca ✎ para cuadrar</span>
+                            <span style="font-size:11px; color:var(--text-secondary);">Toca ✎ para editar</span>
                         </div>
 
                         <div class="accounts-grid">
@@ -1191,14 +1283,12 @@
                             <div class="account-card bnc">
                                 <div class="account-top">
                                     <div>
-                                        <div class="account-name">Banco BNC</div>
+                                        <div class="account-name">BNC</div>
                                         <div class="account-unit">Bolívares (Bs)</div>
                                     </div>
-                                    <button type="button" class="btn-icon-edit" data-adjust="bnc" aria-label="Ajustar BNC">
-                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-                                    </button>
+                                    <button type="button" class="btn-edit-bal" data-edit-account="bnc" aria-label="Editar saldo BNC">✎</button>
                                 </div>
-                                <div id="bal-bnc" class="account-balance">0,00 Bs</div>
+                                <div id="bal-bnc" class="account-balance">0.00 Bs</div>
                                 <div class="account-equiv">
                                     <span id="eq-bnc-bcv">$0.00 BCV</span>
                                     <span id="eq-bnc-usdt" style="color:var(--amber);">$0.00 USDT</span>
@@ -1209,14 +1299,12 @@
                             <div class="account-card bdv">
                                 <div class="account-top">
                                     <div>
-                                        <div class="account-name">Banco BDV</div>
+                                        <div class="account-name">BDV</div>
                                         <div class="account-unit">Bolívares (Bs)</div>
                                     </div>
-                                    <button type="button" class="btn-icon-edit" data-adjust="bdv" aria-label="Ajustar BDV">
-                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-                                    </button>
+                                    <button type="button" class="btn-edit-bal" data-edit-account="bdv" aria-label="Editar saldo BDV">✎</button>
                                 </div>
-                                <div id="bal-bdv" class="account-balance">0,00 Bs</div>
+                                <div id="bal-bdv" class="account-balance">0.00 Bs</div>
                                 <div class="account-equiv">
                                     <span id="eq-bdv-bcv">$0.00 BCV</span>
                                     <span id="eq-bdv-usdt" style="color:var(--amber);">$0.00 USDT</span>
@@ -1230,42 +1318,41 @@
                                         <div class="account-name">Binance</div>
                                         <div class="account-unit">Cripto (USDT)</div>
                                     </div>
-                                    <button type="button" class="btn-icon-edit" data-adjust="binance" aria-label="Ajustar Binance">
-                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-                                    </button>
+                                    <button type="button" class="btn-edit-bal" data-edit-account="binance" aria-label="Editar saldo Binance">✎</button>
                                 </div>
                                 <div id="bal-binance" class="account-balance" style="color:var(--amber);">$0.00 USDT</div>
                                 <div class="account-equiv">
-                                    <span id="eq-binance-bs">0,00 Bs</span>
+                                    <span id="eq-binance-bs">0.00 Bs</span>
                                     <span id="eq-binance-bcv" style="color:var(--sky);">$0.00 BCV</span>
                                 </div>
                             </div>
 
-                            <!-- Efectivo -->
+                            <!-- Efectivo / Divisas -->
                             <div class="account-card efectivo">
                                 <div class="account-top">
                                     <div>
-                                        <div class="account-name">Efectivo</div>
-                                        <div id="efectivo-unit-label" class="account-unit">Divisas ($ ≈ USDT)</div>
+                                        <div class="account-name">Efectivo / Divisas</div>
+                                        <div class="account-unit">Dólares ($)</div>
                                     </div>
-                                    <button type="button" class="btn-icon-edit" data-adjust="efectivo" aria-label="Ajustar Efectivo">
-                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-                                    </button>
+                                    <button type="button" class="btn-edit-bal" data-edit-account="efectivo" aria-label="Editar saldo Efectivo">✎</button>
                                 </div>
-                                <div id="bal-efectivo" class="account-balance" style="color:var(--emerald);">$0.00</div>
+                                <div id="bal-efectivo" class="account-balance" style="color:var(--purple);">$0.00</div>
+                                <button type="button" id="btn-toggle-cash-home" class="btn-cash-quick">
+                                    ⇄ Modo: Precio USDT
+                                </button>
                                 <div class="account-equiv">
-                                    <span id="eq-efectivo-bs">0,00 Bs</span>
-                                    <span id="eq-efectivo-bcv" style="color:var(--sky);">$0.00 BCV</span>
+                                    <span id="eq-efectivo-bs">0.00 Bs</span>
+                                    <span id="eq-efectivo-usdt" style="color:var(--amber);">$0.00 USDT</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Últimos 3 movimientos -->
+                    <!-- Últimos 5 movimientos -->
                     <div>
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                             <h2 style="font-size:14px; font-weight:800;">Últimos Movimientos</h2>
-                            <button type="button" id="btn-see-all-tx" style="font-size:12px; font-weight:700; color:var(--sky);">Ver todos →</button>
+                            <button type="button" id="btn-go-movimientos" style="font-size:12px; font-weight:700; color:var(--sky); min-height:36px; padding:0 6px;">Ver todos →</button>
                         </div>
                         <div id="recent-tx-list" class="tx-list"></div>
                     </div>
@@ -1274,129 +1361,128 @@
 
             <!-- PESTAÑA 2: ARBITRAJE -->
             <section id="tab-arbitraje" class="tab-panel">
-                <div class="section-stack">
+                <div class="stack">
                     <div>
                         <h2 class="section-title">Arbitraje Bancario</h2>
-                        <p class="section-sub">Automatiza compras de divisas y ventas de USDT a tus bancos.</p>
+                        <p class="section-sub">Calcula compras de divisas a Binance y ventas de USDT a tus bancos.</p>
                     </div>
 
-                    <!-- Sub-pestañas: Comprar Divisas / Vender USDT -->
                     <div class="segmented">
-                        <button type="button" id="subtab-arb-buy" class="seg-btn active-emerald">Comprar Divisas</button>
-                        <button type="button" id="subtab-arb-sell" class="seg-btn">Vender USDT a Banco</button>
+                        <button type="button" id="btn-arb-tab-buy" class="seg-btn active-emerald">Compra / Arbitraje</button>
+                        <button type="button" id="btn-arb-tab-sell" class="seg-btn">Venta USDT</button>
                     </div>
 
-                    <!-- VISTA A: COMPRAR DIVISAS -->
-                    <div id="arb-buy-view" class="section-stack">
+                    <!-- VISTA COMPRA / ARBITRAJE -->
+                    <div id="arb-buy-section" class="stack">
                         <div class="arb-modes">
                             <button type="button" class="arb-mode-card selected" data-arb-mode="bnc_interv">
                                 <div>
                                     <div class="arb-mode-title">BNC Intervención</div>
-                                    <div id="desc-bnc_interv" class="arb-mode-desc">BCV +0.5% • Tarjeta 1.5% + Binance 4%</div>
+                                    <div id="arb-desc-bnc_interv" class="arb-mode-desc">BCV +0.5% • Tarjeta 1.5% + Binance 4%</div>
                                 </div>
-                                <span id="pct-bnc_interv" class="arb-mode-pct">94.5%</span>
+                                <span id="arb-pct-bnc_interv" class="arb-mode-pct">94.5%</span>
                             </button>
 
                             <button type="button" class="arb-mode-card" data-arb-mode="bdv_interv">
                                 <div>
                                     <div class="arb-mode-title">BDV Intervención</div>
-                                    <div id="desc-bdv_interv" class="arb-mode-desc">BCV +0.5% • Tarjeta 2.5% + Binance 4%</div>
+                                    <div id="arb-desc-bdv_interv" class="arb-mode-desc">BCV +0.5% • Tarjeta 2.5% + Binance 4%</div>
                                 </div>
-                                <span id="pct-bdv_interv" class="arb-mode-pct">93.5%</span>
+                                <span id="arb-pct-bdv_interv" class="arb-mode-pct">93.5%</span>
                             </button>
 
                             <button type="button" class="arb-mode-card" data-arb-mode="bnc_menudeo">
                                 <div>
                                     <div class="arb-mode-title">BNC Menudeo</div>
-                                    <div id="desc-bnc_menudeo" class="arb-mode-desc">BCV +2.0% • Tarjeta 1.5% + Binance 4%</div>
+                                    <div id="arb-desc-bnc_menudeo" class="arb-mode-desc">BCV +2.0% • Tarjeta 1.5% + Binance 4%</div>
                                 </div>
-                                <span id="pct-bnc_menudeo" class="arb-mode-pct">94.5%</span>
+                                <span id="arb-pct-bnc_menudeo" class="arb-mode-pct">94.5%</span>
                             </button>
                         </div>
 
-                        <div class="card section-stack">
+                        <div class="card stack">
                             <div class="form-group">
-                                <label class="form-label" for="arb-usd-input">Monto comprado en dólares ($)</label>
-                                <input type="number" id="arb-usd-input" step="0.01" min="0" placeholder="Ej: 500" inputmode="decimal">
+                                <label class="form-label" for="arb-usd-amount">Cantidad de $ comprados</label>
+                                <div class="amount-wrap">
+                                    <input type="text" id="arb-usd-amount" inputmode="decimal" placeholder="Ej: 500" autocomplete="off">
+                                    <span class="amount-tag">USD</span>
+                                </div>
+                            </div>
+
+                            <div class="calc-box">
+                                <div class="calc-row">
+                                    <span class="calc-label">Tasa efectiva de compra (<span id="calc-buy-fee">+0.5%</span>):</span>
+                                    <span id="calc-eff-rate" class="calc-val">0.00 Bs</span>
+                                </div>
+                                <div class="calc-row">
+                                    <span class="calc-label">Costo total a debitar del banco:</span>
+                                    <span id="calc-cost-bs" class="calc-val" style="color:#f87171;">0.00 Bs</span>
+                                </div>
+                                <div class="calc-row">
+                                    <span class="calc-label">Comisiones (Tarjeta <span id="calc-card-fee">1.5%</span> + Binance <span id="calc-bin-fee">4%</span>):</span>
+                                    <span id="calc-total-fee-pct" class="calc-val">-5.5%</span>
+                                </div>
+                                <div class="calc-row">
+                                    <span class="calc-label">Neto acreditado en Binance:</span>
+                                    <span id="calc-net-usdt" class="calc-val" style="color:var(--amber);">$0.00 USDT</span>
+                                </div>
+                                <div class="calc-row">
+                                    <span class="calc-label">Valor en Bs a tasa USDT actual:</span>
+                                    <span id="calc-val-bs" class="calc-val">0.00 Bs</span>
+                                </div>
+
+                                <div id="calc-profit-box" class="profit-box">
+                                    <div>
+                                        <div style="font-size:11px; font-weight:700; color:var(--emerald);">Ganancia Neta Estimada</div>
+                                        <div id="calc-profit-bs" class="num" style="font-size:13px; color:#e2e8f0; margin-top:2px;">0.00 Bs</div>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <div id="calc-profit-usdt" class="num" style="font-size:16px; font-weight:800; color:var(--emerald);">$0.00 USDT</div>
+                                    </div>
+                                </div>
                             </div>
 
                             <label class="checkbox-row">
                                 <input type="checkbox" id="arb-deduct-bank" checked>
-                                <span class="checkbox-text">Descontar costo en Bs automáticamente del banco seleccionado (<strong id="arb-selected-bank-name" style="color:var(--sky);">BNC</strong>)</span>
+                                <span class="checkbox-text">Descontar Bs automáticamente del banco (<strong id="arb-bank-label" style="color:var(--sky);">BNC</strong>)</span>
                             </label>
 
-                            <div class="calc-box">
-                                <div class="calc-row">
-                                    <span class="calc-row-label">Costo debitado del banco (<span id="calc-buy-pct">+0.5%</span>):</span>
-                                    <span id="calc-cost-bs" class="calc-row-val" style="color:#f87171;">0,00 Bs</span>
-                                </div>
-                                <div class="calc-row">
-                                    <span class="calc-row-label">Neto que llega a Binance (<span id="calc-net-pct">94.5%</span>):</span>
-                                    <span id="calc-net-usdt" class="calc-row-val" style="color:var(--amber);">$0.00 USDT</span>
-                                </div>
-                                <div class="calc-row">
-                                    <span class="calc-row-label">Valor en Bs a tasa USDT actual:</span>
-                                    <span id="calc-val-bs" class="calc-row-val">0,00 Bs</span>
-                                </div>
-
-                                <div id="calc-profit-banner" class="profit-banner">
-                                    <div>
-                                        <div style="font-size:11px; font-weight:700; color:var(--emerald);">Ganancia Neta Estimada</div>
-                                        <div id="calc-profit-bs" style="font-size:12px; color:#e2e8f0; margin-top:2px;">0,00 Bs</div>
-                                    </div>
-                                    <div style="text-align:right;">
-                                        <div id="calc-profit-usdt" style="font-size:16px; font-weight:800; color:var(--emerald);">$0.00 USDT</div>
-                                        <div id="calc-profit-roi" style="font-size:11px; font-weight:700; color:#6ee7b7;">+0.0% retorno</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <button type="button" id="btn-save-arb" class="btn-primary">
-                                Registrar Operación y Sumar a Binance
+                            <button type="button" id="btn-register-arb" class="btn-primary">
+                                Registrar Arbitraje
                             </button>
                         </div>
                     </div>
 
-                    <!-- VISTA B: VENDER USDT A BANCO -->
-                    <div id="arb-sell-view" class="card section-stack hidden">
-                        <p style="font-size:12px; color:var(--amber); background:var(--amber-bg); padding:10px 12px; border-radius:10px;">
-                            Cierra el ciclo: descuenta USDT de <strong>Binance</strong> y suma los Bolívares al banco elegido.
-                        </p>
-
-                        <div class="form-row-2">
-                            <div class="form-group">
-                                <label class="form-label" for="sell-usdt-amount">USDT a vender</label>
-                                <input type="number" id="sell-usdt-amount" step="0.01" min="0" placeholder="Ej: 100" inputmode="decimal">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="sell-usdt-rate">Tasa de venta (Bs)</label>
-                                <input type="number" id="sell-usdt-rate" step="0.01" min="0" inputmode="decimal">
+                    <!-- VISTA VENTA USDT -->
+                    <div id="arb-sell-section" class="card stack hidden">
+                        <div class="form-group">
+                            <span class="form-label">Banco destino</span>
+                            <div class="segmented">
+                                <button type="button" class="seg-btn active-sky" data-sell-bank="bnc">BNC (Bs)</button>
+                                <button type="button" class="seg-btn" data-sell-bank="bdv">BDV (Bs)</button>
                             </div>
                         </div>
 
                         <div class="form-row-2">
                             <div class="form-group">
-                                <label class="form-label" for="sell-bank">Banco destino</label>
-                                <select id="sell-bank">
-                                    <option value="bnc">Banco BNC (Bs)</option>
-                                    <option value="bdv">Banco BDV (Bs)</option>
-                                </select>
+                                <label class="form-label" for="sell-usdt-amount">Cantidad USDT</label>
+                                <input type="text" id="sell-usdt-amount" inputmode="decimal" placeholder="Ej: 100" autocomplete="off">
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="sell-date">Fecha</label>
-                                <input type="date" id="sell-date">
+                                <label class="form-label" for="sell-usdt-rate">Tasa de venta (Bs)</label>
+                                <input type="text" id="sell-usdt-rate" inputmode="decimal" placeholder="60.00" autocomplete="off">
                             </div>
                         </div>
 
                         <div class="calc-box">
                             <div class="calc-row">
-                                <span class="calc-row-label">Recibirás en el banco:</span>
-                                <span id="sell-preview-bs" class="calc-row-val" style="color:var(--emerald); font-size:16px;">0,00 Bs</span>
+                                <span class="calc-label">Total en Bs a recibir:</span>
+                                <span id="sell-total-bs" class="calc-val" style="color:var(--emerald); font-size:16px;">0.00 Bs</span>
                             </div>
                         </div>
 
-                        <button type="button" id="btn-save-sell" class="btn-amber">
-                            Registrar Venta de USDT
+                        <button type="button" id="btn-register-sell" class="btn-amber">
+                            Registrar Venta USDT
                         </button>
                     </div>
                 </div>
@@ -1404,72 +1490,80 @@
 
             <!-- PESTAÑA 3: MOVIMIENTOS -->
             <section id="tab-movimientos" class="tab-panel">
-                <div class="section-stack">
+                <div class="stack">
                     <div>
                         <h2 class="section-title">Movimientos e Historial</h2>
-                        <p class="section-sub">Registra ingresos, egresos y revisa todo tu historial.</p>
+                        <p class="section-sub">Registra ingresos o egresos en cualquiera de tus 4 fuentes.</p>
                     </div>
 
                     <div class="segmented">
-                        <button type="button" id="subtab-mov-ing" class="seg-btn active-emerald">Ingreso Normal</button>
-                        <button type="button" id="subtab-mov-egr" class="seg-btn">Egreso Normal</button>
+                        <button type="button" id="btn-mov-ingreso" class="seg-btn active-emerald">+ Ingreso</button>
+                        <button type="button" id="btn-mov-egreso" class="seg-btn">- Egreso</button>
                     </div>
 
-                    <form id="form-mov" class="card section-stack">
-                        <div class="form-row-2">
-                            <div class="form-group">
-                                <label class="form-label" for="mov-account">Cuenta</label>
-                                <select id="mov-account">
-                                    <option value="bnc">Banco BNC (Bs)</option>
-                                    <option value="bdv">Banco BDV (Bs)</option>
-                                    <option value="binance">Binance (USDT)</option>
-                                    <option value="efectivo">Efectivo ($)</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="mov-category">Categoría</label>
-                                <select id="mov-category"></select>
+                    <div class="card stack">
+                        <div class="form-group">
+                            <span class="form-label">Fuente de dinero</span>
+                            <div class="source-grid" id="mov-source-grid">
+                                <button type="button" class="source-btn selected" data-mov-source="bnc">
+                                    <span class="source-btn-name">BNC</span>
+                                    <span class="source-btn-cur">Bolívares (Bs)</span>
+                                </button>
+                                <button type="button" class="source-btn" data-mov-source="bdv">
+                                    <span class="source-btn-name">BDV</span>
+                                    <span class="source-btn-cur">Bolívares (Bs)</span>
+                                </button>
+                                <button type="button" class="source-btn" data-mov-source="binance">
+                                    <span class="source-btn-name">Binance</span>
+                                    <span class="source-btn-cur">Cripto (USDT)</span>
+                                </button>
+                                <button type="button" class="source-btn" data-mov-source="efectivo">
+                                    <span class="source-btn-name">Efectivo</span>
+                                    <span class="source-btn-cur">Divisas ($)</span>
+                                </button>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <!-- Conversor rápido $ BCV / USDT -> Bs (solo para BNC/BDV) -->
-                            <div id="bcv-conv-container" class="bcv-conv-box">
-                                <select id="mov-conv-type" aria-label="Tipo de divisa" style="width:auto; min-height:38px; padding:6px 8px; font-size:12px; font-weight:700; color:var(--sky);">
+                            <label class="form-label" for="mov-amount">Monto (<span id="mov-cur-label">Bs</span>)</label>
+                            <div class="amount-wrap">
+                                <input type="text" id="mov-amount" inputmode="decimal" placeholder="0.00" autocomplete="off">
+                                <span id="mov-cur-tag" class="amount-tag">Bs</span>
+                            </div>
+
+                            <!-- Conversor rápido bidireccional -->
+                            <div class="conv-box">
+                                <select id="mov-conv-mode" aria-label="Tasa de conversión">
                                     <option value="bcv">$ BCV</option>
                                     <option value="usdt">USDT</option>
                                 </select>
-                                <input type="number" id="mov-bcv-quick" step="0.01" min="0" placeholder="Ej: 25" inputmode="decimal">
-                                <button type="button" id="btn-apply-bcv-conv" class="btn-conv-apply">→ A Bs</button>
+                                <input type="text" id="mov-conv-input" inputmode="decimal" placeholder="Monto a convertir" autocomplete="off">
+                                <button type="button" id="btn-mov-convert" class="btn-conv">Pasar a Bs</button>
                             </div>
                         </div>
 
-                        <div class="form-row-2">
-                            <div class="form-group">
-                                <label class="form-label" for="mov-desc">Descripción</label>
-                                <input type="text" id="mov-desc" placeholder="Ej: Mercado, Pago...">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="mov-date">Fecha</label>
-                                <input type="date" id="mov-date" required>
-                            </div>
+                        <div class="form-group">
+                            <label class="form-label" for="mov-desc">Descripción / Concepto (opcional)</label>
+                            <input type="text" id="mov-desc" placeholder="Ej: Mercado, Pago, Transferencia...">
                         </div>
 
-                        <button type="submit" id="btn-submit-mov" class="btn-primary">Guardar Ingreso</button>
-                    </form>
+                        <button type="button" id="btn-save-mov" class="btn-primary">
+                            Guardar Movimiento
+                        </button>
+                    </div>
 
                     <!-- Historial -->
-                    <div class="section-stack" style="gap:10px;">
+                    <div class="stack" style="gap:10px;">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <h3 style="font-size:14px; font-weight:800;">Historial Completo</h3>
-                            <span id="tx-total-count" style="font-size:11px; color:var(--text-secondary);">0 registros</span>
+                            <h3 style="font-size:14px; font-weight:800;">Historial de Movimientos</h3>
+                            <span id="tx-count" style="font-size:11px; color:var(--text-secondary);">0 registros</span>
                         </div>
 
                         <div class="filters-row" id="tx-filters">
                             <button type="button" class="filter-chip active" data-filter="all">Todos</button>
-                            <button type="button" class="filter-chip" data-filter="arbitraje">Arbitraje</button>
                             <button type="button" class="filter-chip" data-filter="ingreso">Ingresos</button>
                             <button type="button" class="filter-chip" data-filter="egreso">Egresos</button>
+                            <button type="button" class="filter-chip" data-filter="arbitraje">Arbitraje</button>
                         </div>
 
                         <div id="full-tx-list" class="tx-list"></div>
@@ -1479,95 +1573,85 @@
 
             <!-- PESTAÑA 4: AJUSTES -->
             <section id="tab-ajustes" class="tab-panel">
-                <div class="section-stack">
+                <div class="stack">
                     <div>
                         <h2 class="section-title">Ajustes y Respaldo</h2>
-                        <p class="section-sub">Tus datos se guardan localmente en tu dispositivo.</p>
+                        <p class="section-sub">Configura tus preferencias y respalda tus datos locales.</p>
                     </div>
 
-                    <!-- Auto-actualización de tasas -->
-                    <div class="card section-stack">
+                    <!-- Valoración de Efectivo / Divisas -->
+                    <div class="card stack">
+                        <div>
+                            <div style="font-size:14px; font-weight:800;">Valoración de Efectivo / Divisas ($)</div>
+                            <div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">Define cómo se suma tu efectivo en el Patrimonio Total.</div>
+                        </div>
+                        <div class="segmented">
+                            <button type="button" class="seg-btn" data-cash-mode="bcv">Divisas 1:1 (Tasa BCV)</button>
+                            <button type="button" class="seg-btn" data-cash-mode="usdt">Precio USDT</button>
+                        </div>
+                    </div>
+
+                    <!-- Actualización de Tasas -->
+                    <div class="card stack">
+                        <div style="font-size:14px; font-weight:800;">Actualización de Tasas</div>
                         <div class="switch-row">
                             <div>
-                                <div style="font-size:13px; font-weight:700;">Actualizar tasas al abrir la app</div>
-                                <div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">Consulta BCV y USDT automáticamente al iniciar.</div>
+                                <div style="font-size:13px; font-weight:700;">Actualizar al abrir la app</div>
+                                <div style="font-size:11px; color:var(--text-secondary);">Consulta BCV y USDT automáticamente.</div>
                             </div>
                             <label class="switch">
                                 <input type="checkbox" id="chk-auto-rates">
                                 <span class="slider"></span>
                             </label>
                         </div>
-
-                        <div style="border-top:1px solid var(--border-subtle); padding-top:12px;">
-                            <div class="form-group">
-                                <label class="form-label" for="sel-usdt-source">Fuente preferida para tasa USDT</label>
-                                <select id="sel-usdt-source">
-                                    <option value="auto">Automática (DolarAPI + Respaldos)</option>
-                                    <option value="dolarapi">DolarAPI Venezuela (Paralelo)</option>
-                                    <option value="usdt_ve">USDT.com.ve (Binance P2P)</option>
-                                    <option value="dolarvzla">DolarVzla CDN</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div style="border-top:1px solid var(--border-subtle); padding-top:12px;">
-                            <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Valoración del Efectivo ($)</div>
-                            <div class="segmented">
-                                <button type="button" id="btn-ef-usdt" class="seg-btn">1:1 con USDT</button>
-                                <button type="button" id="btn-ef-bcv" class="seg-btn">Tasa BCV</button>
-                            </div>
+                        <div class="form-group">
+                            <label class="form-label" for="sel-usdt-source">Fuente preferida para USDT</label>
+                            <select id="sel-usdt-source">
+                                <option value="dolarapi">DolarAPI Paralelo (Automático)</option>
+                                <option value="manual">Manual (No sobrescribir USDT)</option>
+                            </select>
                         </div>
                     </div>
 
                     <!-- Comisiones de Arbitraje -->
-                    <div class="card section-stack">
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <div style="font-size:14px; font-weight:800;">Comisiones de Arbitraje (%)</div>
-                            <button type="button" id="btn-reset-fees" style="font-size:12px; font-weight:700; color:var(--sky);">Restaurar</button>
-                        </div>
-
+                    <div class="card stack">
+                        <div style="font-size:14px; font-weight:800;">Comisiones de Arbitraje (%)</div>
                         <div class="form-row-2">
                             <div class="form-group">
-                                <label class="form-label" for="fee-interv">Intervención (%)</label>
-                                <input type="number" id="fee-interv" step="0.1" min="0" inputmode="decimal">
+                                <label class="form-label" for="fee-interv">Recargo Intervención (%)</label>
+                                <input type="text" id="fee-interv" inputmode="decimal">
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="fee-menudeo">Menudeo BNC (%)</label>
-                                <input type="number" id="fee-menudeo" step="0.1" min="0" inputmode="decimal">
+                                <label class="form-label" for="fee-menudeo">Recargo Menudeo (%)</label>
+                                <input type="text" id="fee-menudeo" inputmode="decimal">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="fee-card-bnc">Tarjeta BNC (%)</label>
-                                <input type="number" id="fee-card-bnc" step="0.1" min="0" inputmode="decimal">
+                                <input type="text" id="fee-card-bnc" inputmode="decimal">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="fee-card-bdv">Tarjeta BDV (%)</label>
-                                <input type="number" id="fee-card-bdv" step="0.1" min="0" inputmode="decimal">
+                                <input type="text" id="fee-card-bdv" inputmode="decimal">
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="fee-binance">Paso a Binance (%)</label>
-                            <input type="number" id="fee-binance" step="0.1" min="0" inputmode="decimal">
+                            <input type="text" id="fee-binance" inputmode="decimal">
                         </div>
-
-                        <button type="button" id="btn-save-fees" class="btn-secondary">Guardar Comisiones</button>
+                        <div class="form-row-2">
+                            <button type="button" id="btn-save-fees" class="btn-primary">Guardar Comisiones</button>
+                            <button type="button" id="btn-reset-fees" class="btn-secondary">Restaurar</button>
+                        </div>
                     </div>
 
-                    <!-- Respaldo -->
-                    <div class="card section-stack">
+                    <!-- Respaldo y Exportación -->
+                    <div class="card stack">
                         <div style="font-size:14px; font-weight:800;">Respaldo y Exportación</div>
-                        <button type="button" id="btn-export-json" class="btn-secondary">Exportar Respaldo Completo (JSON)</button>
-                        <label class="btn-secondary" style="cursor:pointer;">
-                            Importar Respaldo (JSON)
-                            <input type="file" id="input-import-json" accept=".json" class="hidden">
-                        </label>
-                        <button type="button" id="btn-export-csv" class="btn-secondary">Exportar Historial a Excel (CSV)</button>
-                    </div>
-
-                    <!-- Zona de peligro -->
-                    <div class="card section-stack" style="border-color:rgba(239,68,68,0.35);">
-                        <div style="font-size:14px; font-weight:800; color:#f87171;">Zona de Peligro</div>
-                        <p style="font-size:12px; color:var(--text-secondary);">Borra todos los saldos y movimientos guardados para empezar desde cero.</p>
-                        <button type="button" id="btn-reset-all" class="btn-danger">Reiniciar Todos los Datos</button>
+                        <button type="button" id="btn-export-json" class="btn-secondary">Exportar Respaldo (JSON)</button>
+                        <button type="button" id="btn-import-json-trigger" class="btn-secondary">Importar Respaldo (JSON)</button>
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                        <button type="button" id="btn-export-csv" class="btn-secondary">Exportar Historial (CSV / Excel)</button>
+                        <button type="button" id="btn-clear-all" class="btn-danger-outline">Borrar todos los datos</button>
                     </div>
                 </div>
             </section>
@@ -1597,7 +1681,7 @@
     </div>
 
     <!-- ==========================================
-         MODALES PERSONALIZADOS (display: none por defecto)
+         MODALES PROPIOS (display: none por defecto)
          ========================================== -->
     <!-- Modal Editar Tasas -->
     <div id="modal-rates" class="modal-overlay" role="dialog" aria-modal="true">
@@ -1608,11 +1692,11 @@
             </div>
             <div class="form-group">
                 <label class="form-label" for="input-modal-bcv" style="color:var(--sky);">Tasa BCV (Bs por $)</label>
-                <input type="number" id="input-modal-bcv" step="0.01" min="0.01" inputmode="decimal">
+                <input type="text" id="input-modal-bcv" inputmode="decimal" autocomplete="off">
             </div>
             <div class="form-group">
                 <label class="form-label" for="input-modal-usdt" style="color:var(--amber);">Tasa USDT (Bs por USDT)</label>
-                <input type="number" id="input-modal-usdt" step="0.01" min="0.01" inputmode="decimal">
+                <input type="text" id="input-modal-usdt" inputmode="decimal" autocomplete="off">
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn-secondary" data-close-modal="modal-rates">Cancelar</button>
@@ -1621,21 +1705,21 @@
         </div>
     </div>
 
-    <!-- Modal Ajustar Saldo -->
-    <div id="modal-adjust" class="modal-overlay" role="dialog" aria-modal="true">
+    <!-- Modal Editar Saldo -->
+    <div id="modal-balance" class="modal-overlay" role="dialog" aria-modal="true">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 id="adjust-title" class="modal-title">Ajustar Saldo</h3>
-                <button type="button" class="modal-close" data-close-modal="modal-adjust">✕</button>
+                <h3 id="modal-balance-title" class="modal-title">Editar Saldo</h3>
+                <button type="button" class="modal-close" data-close-modal="modal-balance">✕</button>
             </div>
             <p style="font-size:12px; color:var(--text-secondary);">Ingresa el saldo exacto actual de esta cuenta.</p>
             <div class="form-group">
-                <label class="form-label" id="adjust-label" for="input-modal-adjust">Nuevo Saldo</label>
-                <input type="number" id="input-modal-adjust" step="0.01" inputmode="decimal">
+                <label class="form-label" id="modal-balance-label" for="input-modal-balance">Nuevo Saldo</label>
+                <input type="text" id="input-modal-balance" inputmode="decimal" autocomplete="off">
             </div>
             <div class="modal-actions">
-                <button type="button" class="btn-secondary" data-close-modal="modal-adjust">Cancelar</button>
-                <button type="button" id="btn-save-adjust" class="btn-primary">Actualizar</button>
+                <button type="button" class="btn-secondary" data-close-modal="modal-balance">Cancelar</button>
+                <button type="button" id="btn-save-balance" class="btn-primary">Actualizar</button>
             </div>
         </div>
     </div>
@@ -1644,1007 +1728,1109 @@
     <div id="modal-confirm" class="modal-overlay" role="dialog" aria-modal="true">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 id="confirm-title" class="modal-title">Confirmar acción</h3>
+                <h3 id="confirm-title" class="modal-title">Confirmar</h3>
                 <button type="button" class="modal-close" data-close-modal="modal-confirm">✕</button>
             </div>
-            <p id="confirm-msg" style="font-size:13px; color:var(--text-secondary); line-height:1.5;"></p>
+            <p id="confirm-message" style="font-size:13px; color:var(--text-secondary); line-height:1.5;"></p>
             <div class="modal-actions">
                 <button type="button" class="btn-secondary" data-close-modal="modal-confirm">Cancelar</button>
-                <button type="button" id="btn-confirm-ok" class="btn-danger">Confirmar</button>
+                <button type="button" id="btn-confirm-accept" class="btn-danger-outline">Confirmar</button>
             </div>
         </div>
     </div>
 
-    <!-- Notificación Toast -->
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <!-- Toast Flotante (pointer-events: none) -->
+    <div class="toast-container" aria-live="polite">
+        <div id="toast" class="toast" role="status"></div>
+    </div>
 
     <!-- ==========================================
-         JAVASCRIPT EMBEBIDO (CERO DEPENDENCIAS)
+         JAVASCRIPT EMBEBIDO (100% AUTÓNOMO Y SEGURO)
          ========================================== -->
     <script>
         (function () {
             'use strict';
 
-            const STORAGE_KEY = 'finanzas_ve_pro_data';
-            const LEGACY_KEYS = ['finanzas_ve_pro_v2', 'finanzas_ve_pro_v1'];
+            /* ---------- HELPERS DOM SEGUROS ---------- */
+            function byId(id) {
+                return document.getElementById(id);
+            }
 
-            const DEFAULT_FEES = {
-                intervencion: 0.5,
+            function on(id, ev, fn) {
+                var el = byId(id);
+                if (el) {
+                    el.addEventListener(ev, function (e) {
+                        try {
+                            fn.call(el, e);
+                        } catch (err) {
+                            console.error('Error en handler ' + id + ':', err);
+                        }
+                    });
+                }
+            }
+
+            /* ---------- PARSING NUMÉRICO TOLERANTE ---------- */
+            function parseNum(val, fallback) {
+                if (typeof val === 'number') {
+                    return Number.isFinite(val) ? val : fallback;
+                }
+                if (typeof val === 'string') {
+                    var clean = val.trim().replace(/\s+/g, '').replace(',', '.');
+                    if (clean === '') return fallback;
+                    var n = Number(clean);
+                    return Number.isFinite(n) ? n : fallback;
+                }
+                return fallback;
+            }
+
+            function parsePos(val, fallback) {
+                var n = parseNum(val, NaN);
+                return (Number.isFinite(n) && n > 0) ? n : fallback;
+            }
+
+            function fmtNum(n) {
+                var val = Number.isFinite(n) ? n : 0;
+                return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function fmtBs(n) {
+                return fmtNum(n) + ' Bs';
+            }
+
+            function fmtUsd(n, suffix) {
+                var sign = n < 0 ? '-' : '';
+                var abs = Math.abs(Number.isFinite(n) ? n : 0);
+                return sign + '$' + fmtNum(abs) + (suffix ? ' ' + suffix : '');
+            }
+
+            function nowStr() {
+                var d = new Date();
+                var pad = function (x) { return x < 10 ? '0' + x : '' + x; };
+                return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+            }
+
+            function timeOnlyStr() {
+                var d = new Date();
+                var pad = function (x) { return x < 10 ? '0' + x : '' + x; };
+                return pad(d.getHours()) + ':' + pad(d.getMinutes());
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            /* ---------- ESTADO Y PERSISTENCIA ---------- */
+            var STORAGE_KEY = 'finanzas_ve_pro_v1';
+            var LEGACY_KEYS = ['finanzas_ve_pro_data', 'finanzas_ve_pro_v2'];
+
+            var DEFAULT_FEES = {
+                interv: 0.5,
                 menudeo: 2.0,
                 cardBnc: 1.5,
                 cardBdv: 2.5,
                 binance: 4.0
             };
 
-            const DEFAULT_STATE = {
-                rates: {
-                    bcv: 94.00,
-                    usdt: 110.00,
-                    updatedAt: 'Valores iniciales (toca para editar)'
-                },
-                autoUpdateRates: true,
-                usdtSource: 'auto',
-                efectivoMode: 'USDT', // 'USDT' o 'BCV'
-                balances: {
-                    bnc: 0,
-                    bdv: 0,
-                    binance: 0,
-                    efectivo: 0
-                },
-                fees: { ...DEFAULT_FEES },
-                transactions: []
-            };
+            function makeDefaultState() {
+                return {
+                    rates: {
+                        bcv: 52.00,
+                        usdt: 60.00,
+                        status: 'Valores iniciales (toca para editar)'
+                    },
+                    balances: {
+                        bnc: 0,
+                        bdv: 0,
+                        binance: 0,
+                        efectivo: 0
+                    },
+                    cashMode: 'usdt', // 'bcv' o 'usdt'
+                    autoUpdateRates: true,
+                    usdtSource: 'dolarapi', // 'dolarapi' o 'manual'
+                    fees: {
+                        interv: DEFAULT_FEES.interv,
+                        menudeo: DEFAULT_FEES.menudeo,
+                        cardBnc: DEFAULT_FEES.cardBnc,
+                        cardBdv: DEFAULT_FEES.cardBdv,
+                        binance: DEFAULT_FEES.binance
+                    },
+                    transactions: []
+                };
+            }
 
-            const ACCOUNT_LABELS = {
-                bnc: 'Banco BNC',
-                bdv: 'Banco BDV',
-                binance: 'Binance',
-                efectivo: 'Efectivo'
-            };
-
-            const CATEGORIES = {
-                ingreso: ['Salario', 'Negocio', 'Pago Recibido', 'Regalo', 'Otros'],
-                egreso: ['Comida', 'Transporte', 'Servicios', 'Salud', 'Compras', 'Otros']
-            };
-
-            let state = loadState();
-            let currentTab = 'inicio';
-            let currentArbMode = 'bnc_interv';
-            let currentMovType = 'ingreso';
-            let currentFilter = 'all';
-            let adjustingAccount = null;
-            let confirmCallback = null;
-            let isFetchingRates = false;
-            let toastTimer = null;
-
-            /* ---------- PERSISTENCIA SEGURA Y MIGRACIÓN ---------- */
             function loadState() {
+                var def = makeDefaultState();
                 try {
-                    let raw = localStorage.getItem(STORAGE_KEY);
+                    var raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) {
-                        for (let i = 0; i < LEGACY_KEYS.length; i++) {
-                            const legacy = localStorage.getItem(LEGACY_KEYS[i]);
-                            if (legacy) {
-                                raw = legacy;
+                        for (var i = 0; i < LEGACY_KEYS.length; i++) {
+                            var leg = localStorage.getItem(LEGACY_KEYS[i]);
+                            if (leg) {
+                                raw = leg;
                                 break;
                             }
                         }
                     }
-                    if (!raw) return cloneDefault();
-                    const parsed = JSON.parse(raw);
-                    const legacyFees = parsed.fees || {};
-                    const merged = {
-                        ...cloneDefault(),
-                        ...parsed,
+                    if (!raw) return def;
+                    var p = JSON.parse(raw);
+                    if (!p || typeof p !== 'object') return def;
+
+                    var legMode = (p.cashMode || p.efectivoMode || 'usdt').toLowerCase();
+                    var pFees = p.fees || {};
+                    var merged = {
                         rates: {
-                            bcv: toPositiveNum(parsed.rates && parsed.rates.bcv, DEFAULT_STATE.rates.bcv),
-                            usdt: toPositiveNum(parsed.rates && parsed.rates.usdt, DEFAULT_STATE.rates.usdt),
-                            updatedAt: (parsed.rates && (parsed.rates.updatedAt || parsed.rates.lastUpdatedText)) || DEFAULT_STATE.rates.updatedAt
+                            bcv: parsePos(p.rates && p.rates.bcv, def.rates.bcv),
+                            usdt: parsePos(p.rates && p.rates.usdt, def.rates.usdt),
+                            status: (p.rates && (p.rates.status || p.rates.updatedAt)) || def.rates.status
                         },
                         balances: {
-                            bnc: toNum(parsed.balances && parsed.balances.bnc, 0),
-                            bdv: toNum(parsed.balances && parsed.balances.bdv, 0),
-                            binance: toNum(parsed.balances && parsed.balances.binance, 0),
-                            efectivo: toNum(parsed.balances && parsed.balances.efectivo, 0)
+                            bnc: parseNum(p.balances && p.balances.bnc, 0),
+                            bdv: parseNum(p.balances && p.balances.bdv, 0),
+                            binance: parseNum(p.balances && p.balances.binance, 0),
+                            efectivo: parseNum(p.balances && p.balances.efectivo, 0)
                         },
+                        cashMode: legMode === 'bcv' ? 'bcv' : 'usdt',
+                        autoUpdateRates: typeof p.autoUpdateRates === 'boolean' ? p.autoUpdateRates : true,
+                        usdtSource: p.usdtSource === 'manual' ? 'manual' : 'dolarapi',
                         fees: {
-                            intervencion: toNum(legacyFees.intervencion ?? legacyFees.bncIntervBuy, DEFAULT_FEES.intervencion),
-                            menudeo: toNum(legacyFees.menudeo ?? legacyFees.bncMenudeoBuy, DEFAULT_FEES.menudeo),
-                            cardBnc: toNum(legacyFees.cardBnc ?? legacyFees.bncCard, DEFAULT_FEES.cardBnc),
-                            cardBdv: toNum(legacyFees.cardBdv ?? legacyFees.bdvCard, DEFAULT_FEES.cardBdv),
-                            binance: toNum(legacyFees.binance, DEFAULT_FEES.binance)
+                            interv: Math.max(0, parseNum(pFees.interv !== undefined ? pFees.interv : pFees.intervencion, DEFAULT_FEES.interv)),
+                            menudeo: Math.max(0, parseNum(pFees.menudeo, DEFAULT_FEES.menudeo)),
+                            cardBnc: Math.max(0, parseNum(pFees.cardBnc, DEFAULT_FEES.cardBnc)),
+                            cardBdv: Math.max(0, parseNum(pFees.cardBdv, DEFAULT_FEES.cardBdv)),
+                            binance: Math.max(0, parseNum(pFees.binance, DEFAULT_FEES.binance))
                         },
-                        efectivoMode: parsed.efectivoMode || parsed.efectivoRateType || 'USDT',
-                        autoUpdateRates: typeof parsed.autoUpdateRates === 'boolean' ? parsed.autoUpdateRates : true,
-                        usdtSource: parsed.usdtSource || 'auto',
-                        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
+                        transactions: Array.isArray(p.transactions) ? p.transactions : []
                     };
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
                     return merged;
-                } catch (err) {
-                    return cloneDefault();
+                } catch (e) {
+                    return def;
                 }
-            }
-
-            function cloneDefault() {
-                return JSON.parse(JSON.stringify(DEFAULT_STATE));
             }
 
             function saveState() {
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (err) {
-                    showToast('No se pudo guardar en el almacenamiento local', true);
+                } catch (e) {
+                    showToast('No se pudo guardar en memoria local', true);
                 }
             }
 
-            /* ---------- UTILIDADES ---------- */
-            function toNum(val, fallback) {
-                const n = Number(val);
-                return Number.isFinite(n) ? n : fallback;
-            }
+            var ACCOUNT_NAMES = {
+                bnc: 'BNC',
+                bdv: 'BDV',
+                binance: 'Binance',
+                efectivo: 'Efectivo'
+            };
 
-            function toPositiveNum(val, fallback) {
-                const n = Number(val);
-                return (Number.isFinite(n) && n > 0) ? n : fallback;
-            }
+            var state = loadState();
+            var ui = {
+                tab: 'inicio',
+                arbSubtab: 'buy',
+                arbMode: 'bnc_interv',
+                sellBank: 'bnc',
+                movType: 'ingreso',
+                movSource: 'bnc',
+                txFilter: 'all',
+                editingAccount: null,
+                confirmAction: null,
+                fetching: false
+            };
 
-            function fmtBs(val) {
-                const n = toNum(val, 0);
-                return n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs';
-            }
-
-            function fmtUsd(val, suffix) {
-                const n = toNum(val, 0);
-                const sign = n < 0 ? '-' : '';
-                const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                return sign + '$' + abs + (suffix ? ' ' + suffix : '');
-            }
-
-            function todayISO() {
-                const d = new Date();
-                const offset = d.getTimezoneOffset() * 60000;
-                return new Date(d.getTime() - offset).toISOString().split('T')[0];
-            }
-
-            function timeNowStr() {
-                return new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', hour12: true });
-            }
-
-            function escapeHtml(str) {
-                return String(str || '').replace(/[&<>"']/g, function (m) {
-                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-                });
-            }
-
+            /* ---------- TOAST ---------- */
+            var toastTimer = null;
             function showToast(msg, isError) {
-                const el = document.getElementById('toast');
+                var el = byId('toast');
                 if (!el) return;
                 el.textContent = msg;
-                el.className = 'toast show' + (isError ? ' error' : '');
-                clearTimeout(toastTimer);
+                el.classList.toggle('error', !!isError);
+                el.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
                 toastTimer = setTimeout(function () {
-                    el.className = 'toast';
-                }, 3000);
+                    el.classList.remove('show');
+                }, 2600);
             }
 
-            /* ---------- CÁLCULO DE BRECHA Y RENDER PRINCIPAL ---------- */
-            function getBrechaPct() {
-                const bcv = state.rates.bcv;
-                const usdt = state.rates.usdt;
-                if (!bcv || bcv <= 0) return 0;
-                return ((usdt - bcv) / bcv) * 100;
+            /* ---------- MODALES ---------- */
+            function openModal(id) {
+                var el = byId(id);
+                if (el) el.classList.add('open');
             }
 
+            function closeModal(id) {
+                var el = byId(id);
+                if (el) el.classList.remove('open');
+            }
+
+            function openConfirm(title, message, onAccept) {
+                var t = byId('confirm-title');
+                var m = byId('confirm-message');
+                if (t) t.textContent = title;
+                if (m) m.textContent = message;
+                ui.confirmAction = onAccept;
+                openModal('modal-confirm');
+            }
+
+            /* ---------- RENDERIZADO GENERAL ---------- */
             function renderAll() {
-                const bcv = state.rates.bcv;
-                const usdt = state.rates.usdt;
-                const brecha = getBrechaPct();
-                const brechaText = (brecha >= 0 ? '+' : '') + brecha.toFixed(1) + '%';
-
-                // Cabecera
-                document.getElementById('header-bcv-val').textContent = fmtBs(bcv);
-                document.getElementById('header-usdt-val').textContent = fmtBs(usdt);
-                document.getElementById('header-brecha-val').textContent = brechaText;
-                document.getElementById('rates-timestamp').textContent = state.rates.updatedAt || 'Editado manualmente';
-
-                // Badge prominente en Patrimonio Total
-                document.getElementById('hero-brecha-badge').textContent = 'Brecha: ' + brechaText;
-
-                // Cálculos de Patrimonio Total (suma de las 4 fuentes en los 3 valores)
-                const bnc = state.balances.bnc;
-                const bdv = state.balances.bdv;
-                const binance = state.balances.binance;
-                const efectivo = state.balances.efectivo;
-                const efRate = state.efectivoMode === 'BCV' ? bcv : usdt;
-
-                const totalBs = bnc + bdv + (binance * usdt) + (efectivo * efRate);
-                const totalBcv = bcv > 0 ? totalBs / bcv : 0;
-                const totalUsdt = usdt > 0 ? totalBs / usdt : 0;
-
-                document.getElementById('total-usdt').innerHTML = fmtUsd(totalUsdt) + ' <span>USDT</span>';
-                document.getElementById('total-bs').textContent = fmtBs(totalBs);
-                document.getElementById('total-bcv').textContent = fmtUsd(totalBcv, 'BCV');
-
-                // Tarjetas individuales
-                document.getElementById('bal-bnc').textContent = fmtBs(bnc);
-                document.getElementById('eq-bnc-bcv').textContent = fmtUsd(bcv > 0 ? bnc / bcv : 0, 'BCV');
-                document.getElementById('eq-bnc-usdt').textContent = fmtUsd(usdt > 0 ? bnc / usdt : 0, 'USDT');
-
-                document.getElementById('bal-bdv').textContent = fmtBs(bdv);
-                document.getElementById('eq-bdv-bcv').textContent = fmtUsd(bcv > 0 ? bdv / bcv : 0, 'BCV');
-                document.getElementById('eq-bdv-usdt').textContent = fmtUsd(usdt > 0 ? bdv / usdt : 0, 'USDT');
-
-                document.getElementById('bal-binance').textContent = fmtUsd(binance, 'USDT');
-                const binBs = binance * usdt;
-                document.getElementById('eq-binance-bs').textContent = fmtBs(binBs);
-                document.getElementById('eq-binance-bcv').textContent = fmtUsd(bcv > 0 ? binBs / bcv : 0, 'BCV');
-
-                document.getElementById('bal-efectivo').textContent = fmtUsd(efectivo);
-                document.getElementById('efectivo-unit-label').textContent = state.efectivoMode === 'BCV' ? 'Divisas ($ a BCV)' : 'Divisas ($ ≈ USDT)';
-                const efBs = efectivo * efRate;
-                document.getElementById('eq-efectivo-bs').textContent = fmtBs(efBs);
-                document.getElementById('eq-efectivo-bcv').textContent = fmtUsd(bcv > 0 ? efBs / bcv : 0, 'BCV');
-
-                renderRecentTransactions();
-                renderFullTransactions();
-                updateArbModeTexts();
-                updateArbCalculation();
+                renderHeader();
+                renderDashboard();
+                renderArbUI();
+                renderMovUI();
+                renderTransactions();
+                renderSettings();
             }
 
-            /* ---------- ACTUALIZACIÓN AUTOMÁTICA DE TASAS (CORS + TIMEOUT 6s) ---------- */
-            async function fetchWithTimeout(url, timeoutMs) {
-                const controller = new AbortController();
-                const id = setTimeout(function () { controller.abort(); }, timeoutMs || 6000);
+            function renderHeader() {
+                var bcv = state.rates.bcv;
+                var usdt = state.rates.usdt;
+                var brecha = bcv > 0 ? ((usdt - bcv) / bcv) * 100 : 0;
+                var brechaStr = (brecha >= 0 ? '+' : '') + brecha.toFixed(1) + '%';
+
+                var hBcv = byId('header-bcv');
+                var hUsdt = byId('header-usdt');
+                var hBrecha = byId('header-brecha');
+                var heroBrecha = byId('hero-brecha');
+                var statusEl = byId('rates-status');
+
+                if (hBcv) hBcv.textContent = 'Bs ' + fmtNum(bcv);
+                if (hUsdt) hUsdt.textContent = 'Bs ' + fmtNum(usdt);
+                if (hBrecha) hBrecha.textContent = brechaStr;
+                if (heroBrecha) heroBrecha.textContent = 'Brecha: ' + brechaStr;
+                if (statusEl) statusEl.textContent = state.rates.status || '';
+            }
+
+            function renderDashboard() {
+                var bcv = state.rates.bcv;
+                var usdt = state.rates.usdt;
+                var bnc = state.balances.bnc;
+                var bdv = state.balances.bdv;
+                var binance = state.balances.binance;
+                var efectivo = state.balances.efectivo;
+
+                var efRate = state.cashMode === 'bcv' ? bcv : usdt;
+                var totalBs = bnc + bdv + (binance * usdt) + (efectivo * efRate);
+                var totalBcv = bcv > 0 ? totalBs / bcv : 0;
+                var totalUsdt = usdt > 0 ? totalBs / usdt : 0;
+
+                var elTotalBs = byId('total-bs');
+                if (elTotalBs) elTotalBs.innerHTML = fmtNum(totalBs) + ' <span>Bs</span>';
+                var elTotalBcv = byId('total-bcv');
+                if (elTotalBcv) elTotalBcv.textContent = fmtUsd(totalBcv, 'BCV');
+                var elTotalUsdt = byId('total-usdt');
+                if (elTotalUsdt) elTotalUsdt.textContent = fmtUsd(totalUsdt, 'USDT');
+
+                // BNC
+                if (byId('bal-bnc')) byId('bal-bnc').textContent = fmtBs(bnc);
+                if (byId('eq-bnc-bcv')) byId('eq-bnc-bcv').textContent = fmtUsd(bcv > 0 ? bnc / bcv : 0, 'BCV');
+                if (byId('eq-bnc-usdt')) byId('eq-bnc-usdt').textContent = fmtUsd(usdt > 0 ? bnc / usdt : 0, 'USDT');
+
+                // BDV
+                if (byId('bal-bdv')) byId('bal-bdv').textContent = fmtBs(bdv);
+                if (byId('eq-bdv-bcv')) byId('eq-bdv-bcv').textContent = fmtUsd(bcv > 0 ? bdv / bcv : 0, 'BCV');
+                if (byId('eq-bdv-usdt')) byId('eq-bdv-usdt').textContent = fmtUsd(usdt > 0 ? bdv / usdt : 0, 'USDT');
+
+                // Binance
+                var binBs = binance * usdt;
+                if (byId('bal-binance')) byId('bal-binance').textContent = fmtUsd(binance, 'USDT');
+                if (byId('eq-binance-bs')) byId('eq-binance-bs').textContent = fmtBs(binBs);
+                if (byId('eq-binance-bcv')) byId('eq-binance-bcv').textContent = fmtUsd(bcv > 0 ? binBs / bcv : 0, 'BCV');
+
+                // Efectivo
+                var efBs = efectivo * efRate;
+                if (byId('bal-efectivo')) byId('bal-efectivo').textContent = fmtUsd(efectivo);
+                if (byId('eq-efectivo-bs')) byId('eq-efectivo-bs').textContent = fmtBs(efBs);
+                if (byId('eq-efectivo-usdt')) byId('eq-efectivo-usdt').textContent = fmtUsd(usdt > 0 ? efBs / usdt : 0, 'USDT');
+
+                var btnCashHome = byId('btn-toggle-cash-home');
+                if (btnCashHome) {
+                    var isBcv = state.cashMode === 'bcv';
+                    btnCashHome.classList.toggle('mode-bcv', isBcv);
+                    btnCashHome.textContent = isBcv ? '⇄ Modo: 1:1 BCV' : '⇄ Modo: Precio USDT';
+                }
+            }
+
+            /* ---------- MODO EFECTIVO / DIVISAS (SINCRONIZADO) ---------- */
+            function setCashMode(mode) {
+                state.cashMode = (mode === 'bcv') ? 'bcv' : 'usdt';
+                saveState();
+                renderDashboard();
+                renderSettings();
+                showToast(state.cashMode === 'bcv' ? 'Efectivo valorado 1:1 a Tasa BCV' : 'Efectivo valorado a Precio USDT');
+            }
+
+            /* ---------- ARBITRAJE ---------- */
+            function getArbConfig(mode) {
+                var f = state.fees;
+                if (mode === 'bdv_interv') {
+                    return { bank: 'bdv', label: 'BDV Intervención', buyFee: f.interv, cardFee: f.cardBdv, binFee: f.binance };
+                }
+                if (mode === 'bnc_menudeo') {
+                    return { bank: 'bnc', label: 'BNC Menudeo', buyFee: f.menudeo, cardFee: f.cardBnc, binFee: f.binance };
+                }
+                return { bank: 'bnc', label: 'BNC Intervención', buyFee: f.interv, cardFee: f.cardBnc, binFee: f.binance };
+            }
+
+            function renderArbUI() {
+                var f = state.fees;
+                var pctBnc = Math.max(0, 100 - f.cardBnc - f.binance);
+                var pctBdv = Math.max(0, 100 - f.cardBdv - f.binance);
+
+                if (byId('arb-desc-bnc_interv')) byId('arb-desc-bnc_interv').textContent = 'BCV +' + f.interv + '% • Tarjeta ' + f.cardBnc + '% + Binance ' + f.binance + '%';
+                if (byId('arb-pct-bnc_interv')) byId('arb-pct-bnc_interv').textContent = pctBnc.toFixed(1) + '%';
+
+                if (byId('arb-desc-bdv_interv')) byId('arb-desc-bdv_interv').textContent = 'BCV +' + f.interv + '% • Tarjeta ' + f.cardBdv + '% + Binance ' + f.binance + '%';
+                if (byId('arb-pct-bdv_interv')) byId('arb-pct-bdv_interv').textContent = pctBdv.toFixed(1) + '%';
+
+                if (byId('arb-desc-bnc_menudeo')) byId('arb-desc-bnc_menudeo').textContent = 'BCV +' + f.menudeo + '% • Tarjeta ' + f.cardBnc + '% + Binance ' + f.binance + '%';
+                if (byId('arb-pct-bnc_menudeo')) byId('arb-pct-bnc_menudeo').textContent = pctBnc.toFixed(1) + '%';
+
+                document.querySelectorAll('[data-arb-mode]').forEach(function (btn) {
+                    btn.classList.toggle('selected', btn.getAttribute('data-arb-mode') === ui.arbMode);
+                });
+
+                var cfg = getArbConfig(ui.arbMode);
+                if (byId('arb-bank-label')) byId('arb-bank-label').textContent = ACCOUNT_NAMES[cfg.bank];
+
+                var usd = parsePos(byId('arb-usd-amount') ? byId('arb-usd-amount').value : '', 0);
+                var effRate = state.rates.bcv * (1 + cfg.buyFee / 100);
+                var costBs = usd * effRate;
+                var totalFeePct = cfg.cardFee + cfg.binFee;
+                var netFactor = Math.max(0, 1 - totalFeePct / 100);
+                var netUsdt = usd * netFactor;
+                var valBs = netUsdt * state.rates.usdt;
+                var profitBs = valBs - costBs;
+                var profitUsdt = state.rates.usdt > 0 ? profitBs / state.rates.usdt : 0;
+
+                if (byId('calc-buy-fee')) byId('calc-buy-fee').textContent = '+' + cfg.buyFee + '%';
+                if (byId('calc-eff-rate')) byId('calc-eff-rate').textContent = fmtBs(effRate);
+                if (byId('calc-cost-bs')) byId('calc-cost-bs').textContent = fmtBs(costBs);
+                if (byId('calc-card-fee')) byId('calc-card-fee').textContent = cfg.cardFee + '%';
+                if (byId('calc-bin-fee')) byId('calc-bin-fee').textContent = cfg.binance !== undefined ? cfg.binance + '%' : cfg.binFee + '%';
+                if (byId('calc-total-fee-pct')) byId('calc-total-fee-pct').textContent = '-' + totalFeePct.toFixed(1) + '%';
+                if (byId('calc-net-usdt')) byId('calc-net-usdt').textContent = fmtUsd(netUsdt, 'USDT');
+                if (byId('calc-val-bs')) byId('calc-val-bs').textContent = fmtBs(valBs);
+                if (byId('calc-profit-bs')) byId('calc-profit-bs').textContent = (profitBs >= 0 ? '+' : '') + fmtBs(profitBs);
+                if (byId('calc-profit-usdt')) byId('calc-profit-usdt').textContent = (profitUsdt >= 0 ? '+' : '') + fmtUsd(profitUsdt, 'USDT');
+
+                var pBox = byId('calc-profit-box');
+                if (pBox) pBox.classList.toggle('negative', profitBs < 0);
+
+                // Venta USDT preview
+                var sellAmt = parsePos(byId('sell-usdt-amount') ? byId('sell-usdt-amount').value : '', 0);
+                var sellRate = parsePos(byId('sell-usdt-rate') ? byId('sell-usdt-rate').value : '', state.rates.usdt);
+                if (byId('sell-total-bs')) byId('sell-total-bs').textContent = fmtBs(sellAmt * sellRate);
+            }
+
+            /* ---------- MOVIMIENTOS UI ---------- */
+            function renderMovUI() {
+                var isIng = ui.movType === 'ingreso';
+                var btnIng = byId('btn-mov-ingreso');
+                var btnEgr = byId('btn-mov-egreso');
+                var btnSave = byId('btn-save-mov');
+
+                if (btnIng) btnIng.className = 'seg-btn' + (isIng ? ' active-emerald' : '');
+                if (btnEgr) btnEgr.className = 'seg-btn' + (!isIng ? ' active-red' : '');
+                if (btnSave) {
+                    btnSave.className = isIng ? 'btn-primary' : 'btn-red';
+                    btnSave.textContent = isIng ? 'Guardar Ingreso' : 'Guardar Egreso';
+                }
+
+                document.querySelectorAll('[data-mov-source]').forEach(function (btn) {
+                    btn.classList.toggle('selected', btn.getAttribute('data-mov-source') === ui.movSource);
+                });
+
+                var isBs = (ui.movSource === 'bnc' || ui.movSource === 'bdv');
+                var cur = isBs ? 'Bs' : (ui.movSource === 'binance' ? 'USDT' : '$');
+
+                if (byId('mov-cur-label')) byId('mov-cur-label').textContent = cur;
+                if (byId('mov-cur-tag')) byId('mov-cur-tag').textContent = cur;
+
+                var selConv = byId('mov-conv-mode');
+                var btnConv = byId('btn-mov-convert');
+                var inpConv = byId('mov-conv-input');
+                if (selConv && btnConv && inpConv) {
+                    if (isBs) {
+                        if (selConv.getAttribute('data-dir') !== 'to_bs') {
+                            selConv.setAttribute('data-dir', 'to_bs');
+                            selConv.innerHTML = '<option value="bcv">$ BCV</option><option value="usdt">USDT</option>';
+                        }
+                        inpConv.placeholder = 'Ej: 20';
+                        btnConv.textContent = 'Pasar a Bs';
+                    } else {
+                        if (selConv.getAttribute('data-dir') !== 'from_bs') {
+                            selConv.setAttribute('data-dir', 'from_bs');
+                            selConv.innerHTML = '<option value="usdt">Bs a USDT</option><option value="bcv">Bs a BCV</option>';
+                        }
+                        inpConv.placeholder = 'Ej: 1500 Bs';
+                        btnConv.textContent = 'Pasar a ' + cur;
+                    }
+                }
+            }
+
+            /* ---------- HISTORIAL ---------- */
+            function buildTxHtml(tx, allowDelete) {
+                var badgeClass = 'ing';
+                var badgeText = 'Ingreso';
+                var amountText = '';
+                var amountColor = 'var(--emerald)';
+                var subText = ACCOUNT_NAMES[tx.account] || '';
+
+                if (tx.type === 'egreso') {
+                    badgeClass = 'egr';
+                    badgeText = 'Egreso';
+                    amountColor = 'var(--red)';
+                } else if (tx.type === 'arbitraje') {
+                    badgeClass = 'arb';
+                    badgeText = 'Arbitraje';
+                    amountColor = 'var(--amber)';
+                } else if (tx.type === 'venta_usdt') {
+                    badgeClass = 'ven';
+                    badgeText = 'Venta USDT';
+                    amountColor = 'var(--emerald)';
+                }
+
+                if (tx.type === 'arbitraje') {
+                    amountText = '+' + fmtUsd(tx.netUsdt, 'USDT');
+                    subText = tx.bankDeducted ? ('Debitado ' + fmtBs(tx.costBs) + ' de ' + ACCOUNT_NAMES[tx.bank]) : 'Sin débito bancario';
+                } else if (tx.type === 'venta_usdt') {
+                    amountText = '+' + fmtBs(tx.totalBs);
+                    subText = '-' + fmtUsd(tx.usdtSold, 'USDT') + ' Binance → ' + ACCOUNT_NAMES[tx.bank];
+                } else {
+                    var isBs = (tx.account === 'bnc' || tx.account === 'bdv');
+                    var sign = tx.type === 'ingreso' ? '+' : '-';
+                    amountText = sign + (isBs ? fmtBs(tx.amount) : fmtUsd(tx.amount, tx.account === 'binance' ? 'USDT' : ''));
+                }
+
+                var delBtn = allowDelete
+                    ? '<button type="button" class="btn-del-tx" data-delete-tx="' + escapeHtml(tx.id) + '">Eliminar</button>'
+                    : '';
+
+                return '<div class="tx-item">' +
+                    '<div class="tx-left">' +
+                        '<div class="tx-meta">' +
+                            '<span class="tx-badge ' + badgeClass + '">' + badgeText + '</span>' +
+                            '<span class="tx-date">' + escapeHtml(tx.date || '') + '</span>' +
+                        '</div>' +
+                        '<div class="tx-desc">' + escapeHtml(tx.desc || badgeText) + '</div>' +
+                        '<div class="tx-sub">' + escapeHtml(subText) + '</div>' +
+                    '</div>' +
+                    '<div class="tx-right">' +
+                        '<div class="tx-amount" style="color:' + amountColor + ';">' + amountText + '</div>' +
+                        delBtn +
+                    '</div>' +
+                '</div>';
+            }
+
+            function renderTransactions() {
+                var recentEl = byId('recent-tx-list');
+                if (recentEl) {
+                    if (state.transactions.length === 0) {
+                        recentEl.innerHTML = '<div class="empty-state">Aún no tienes movimientos registrados.</div>';
+                    } else {
+                        recentEl.innerHTML = state.transactions.slice(0, 5).map(function (tx) {
+                            return buildTxHtml(tx, false);
+                        }).join('');
+                    }
+                }
+
+                var fullEl = byId('full-tx-list');
+                var countEl = byId('tx-count');
+                if (fullEl) {
+                    var list = state.transactions.filter(function (tx) {
+                        if (ui.txFilter === 'all') return true;
+                        if (ui.txFilter === 'arbitraje') return tx.type === 'arbitraje' || tx.type === 'venta_usdt';
+                        return tx.type === ui.txFilter;
+                    });
+                    if (countEl) countEl.textContent = list.length + ' registro' + (list.length === 1 ? '' : 's');
+                    if (list.length === 0) {
+                        fullEl.innerHTML = '<div class="empty-state">No hay movimientos en esta categoría.</div>';
+                    } else {
+                        fullEl.innerHTML = list.map(function (tx) {
+                            return buildTxHtml(tx, true);
+                        }).join('');
+                    }
+                }
+            }
+
+            function deleteTransaction(id) {
+                var idx = state.transactions.findIndex(function (t) { return String(t.id) === String(id); });
+                if (idx === -1) return;
+                var tx = state.transactions[idx];
+
+                // Revertir exactamente el efecto en los saldos
+                if (tx.type === 'ingreso') {
+                    state.balances[tx.account] = (state.balances[tx.account] || 0) - parseNum(tx.amount, 0);
+                } else if (tx.type === 'egreso') {
+                    state.balances[tx.account] = (state.balances[tx.account] || 0) + parseNum(tx.amount, 0);
+                } else if (tx.type === 'arbitraje') {
+                    state.balances.binance = (state.balances.binance || 0) - parseNum(tx.netUsdt, 0);
+                    if (tx.bankDeducted && tx.bank) {
+                        state.balances[tx.bank] = (state.balances[tx.bank] || 0) + parseNum(tx.costBs, 0);
+                    }
+                } else if (tx.type === 'venta_usdt') {
+                    state.balances.binance = (state.balances.binance || 0) + parseNum(tx.usdtSold, 0);
+                    if (tx.bank) {
+                        state.balances[tx.bank] = (state.balances[tx.bank] || 0) - parseNum(tx.totalBs, 0);
+                    }
+                }
+
+                state.transactions.splice(idx, 1);
+                saveState();
+                renderAll();
+                showToast('Movimiento eliminado y saldos revertidos');
+            }
+
+            /* ---------- AJUSTES UI ---------- */
+            function renderSettings() {
+                document.querySelectorAll('[data-cash-mode]').forEach(function (btn) {
+                    var m = btn.getAttribute('data-cash-mode');
+                    btn.className = 'seg-btn';
+                    if (m === state.cashMode) {
+                        btn.classList.add(m === 'bcv' ? 'active-sky' : 'active-purple');
+                    }
+                });
+
+                var chk = byId('chk-auto-rates');
+                if (chk) chk.checked = !!state.autoUpdateRates;
+
+                var selSrc = byId('sel-usdt-source');
+                if (selSrc) selSrc.value = state.usdtSource;
+
+                if (byId('fee-interv')) byId('fee-interv').value = state.fees.interv;
+                if (byId('fee-menudeo')) byId('fee-menudeo').value = state.fees.menudeo;
+                if (byId('fee-card-bnc')) byId('fee-card-bnc').value = state.fees.cardBnc;
+                if (byId('fee-card-bdv')) byId('fee-card-bdv').value = state.fees.cardBdv;
+                if (byId('fee-binance')) byId('fee-binance').value = state.fees.binance;
+            }
+
+            /* ---------- ACTUALIZACIÓN DE TASAS ONLINE ---------- */
+            async function fetchWithTimeout(url, ms) {
+                var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                var timer = setTimeout(function () {
+                    if (controller) controller.abort();
+                }, ms);
                 try {
-                    const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+                    var res = await fetch(url, controller ? { signal: controller.signal } : {});
+                    clearTimeout(timer);
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     return await res.json();
-                } finally {
-                    clearTimeout(id);
+                } catch (err) {
+                    clearTimeout(timer);
+                    throw err;
                 }
             }
 
-            async function actualizarTasasOnline(isManual) {
-                if (isFetchingRates) return;
-                isFetchingRates = true;
+            async function updateRatesOnline(manualTrigger) {
+                if (ui.fetching) return;
+                ui.fetching = true;
+                var btn = byId('btn-refresh-rates');
+                var icon = byId('icon-refresh');
+                if (btn) btn.disabled = true;
+                if (icon) icon.classList.add('spin');
 
-                const btn = document.getElementById('btn-refresh-rates');
-                const icon = document.getElementById('icon-refresh');
-                btn.disabled = true;
-                icon.classList.add('spin');
+                var updatedBcv = false;
+                var updatedUsdt = false;
 
-                let newBcv = null;
-                let newUsdt = null;
-                let sourceLabel = 'DolarAPI';
-                const pref = state.usdtSource || 'auto';
-
-                // 1. Fuente principal BCV + Paralelo: DolarAPI Venezuela
                 try {
-                    const list = await fetchWithTimeout('https://ve.dolarapi.com/v1/dolares', 6000);
-                    if (Array.isArray(list)) {
-                        const ofi = list.find(function (x) { return x.fuente === 'oficial'; });
-                        const par = list.find(function (x) { return x.fuente === 'paralelo'; });
-                        if (ofi && toPositiveNum(ofi.promedio, 0) > 1) newBcv = Number(ofi.promedio);
-                        if (pref === 'auto' || pref === 'dolarapi') {
-                            if (par && toPositiveNum(par.promedio, 0) > 1) newUsdt = Number(par.promedio);
-                        }
-                    }
-                } catch (e) {
-                    // Continuar a respaldos
-                }
-
-                // 2. USDT.com.ve (Binance P2P) si es preferida o si falta USDT
-                if (pref === 'usdt_ve' || !newUsdt) {
+                    // BCV Oficial
                     try {
-                        const p2p = await fetchWithTimeout('https://usdt.com.ve/api/rates', 6000);
-                        const val = p2p && (p2p.usdt || p2p.average || p2p.price || (p2p.data && p2p.data.price));
-                        if (toPositiveNum(val, 0) > 1) {
-                            newUsdt = Number(val);
-                            sourceLabel = 'Binance P2P';
+                        var bcvData = await fetchWithTimeout('https://ve.dolarapi.com/v1/dolares/oficial', 6000);
+                        var bcvVal = parsePos(bcvData && (bcvData.promedio || bcvData.venta || bcvData.precio), 0);
+                        if (bcvVal > 0) {
+                            state.rates.bcv = bcvVal;
+                            updatedBcv = true;
                         }
-                    } catch (e) {
-                        // Continuar
-                    }
-                }
+                    } catch (e1) { /* fallback silencioso */ }
 
-                // 3. DolarVzla CDN si es preferida o falta alguna tasa
-                if (pref === 'dolarvzla' || !newBcv || !newUsdt) {
-                    try {
-                        const vz = await fetchWithTimeout('https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/usd/ves.json', 6000);
-                        if (!newBcv && vz && toPositiveNum(vz.ves, 0) > 1) newBcv = Number(vz.ves);
-                    } catch (e) {
-                        // Continuar
+                    // USDT / Paralelo (si no está en modo manual)
+                    if (state.usdtSource !== 'manual') {
+                        try {
+                            var parData = await fetchWithTimeout('https://ve.dolarapi.com/v1/dolares/paralelo', 6000);
+                            var parVal = parsePos(parData && (parData.promedio || parData.venta || parData.precio), 0);
+                            if (parVal > 0) {
+                                state.rates.usdt = parVal;
+                                updatedUsdt = true;
+                            }
+                        } catch (e2) { /* fallback silencioso */ }
                     }
-                }
 
-                // 4. Fallback final: DolarAPI individual + PyDolarVE
-                if (!newBcv || !newUsdt) {
-                    const calls = await Promise.allSettled([
-                        !newBcv ? fetchWithTimeout('https://ve.dolarapi.com/v1/dolares/oficial', 6000) : Promise.resolve(null),
-                        !newUsdt ? fetchWithTimeout('https://ve.dolarapi.com/v1/dolares/paralelo', 6000) : Promise.resolve(null)
-                    ]);
-                    if (!newBcv && calls[0].status === 'fulfilled' && calls[0].value && toPositiveNum(calls[0].value.promedio, 0) > 1) {
-                        newBcv = Number(calls[0].value.promedio);
+                    if (updatedBcv || updatedUsdt) {
+                        state.rates.status = 'Actualizado · ' + timeOnlyStr();
+                        saveState();
+                        renderAll();
+                        if (manualTrigger) showToast('Tasas actualizadas correctamente');
+                    } else if (manualTrigger) {
+                        showToast('No se pudo conectar. Puedes editar las tasas manualmente.', true);
                     }
-                    if (!newUsdt && calls[1].status === 'fulfilled' && calls[1].value && toPositiveNum(calls[1].value.promedio, 0) > 1) {
-                        newUsdt = Number(calls[1].value.promedio);
-                        sourceLabel = 'DolarAPI';
-                    }
+                } finally {
+                    ui.fetching = false;
+                    if (btn) btn.disabled = false;
+                    if (icon) icon.classList.remove('spin');
                 }
-
-                if (newBcv || newUsdt) {
-                    if (newBcv) state.rates.bcv = Number(newBcv.toFixed(2));
-                    if (newUsdt) state.rates.usdt = Number(newUsdt.toFixed(2));
-                    state.rates.updatedAt = 'Actualizado ' + timeNowStr() + ' · ' + sourceLabel;
-                    saveState();
-                    renderAll();
-                    if (isManual) {
-                        showToast('Tasas actualizadas (BCV: ' + state.rates.bcv + ' · USDT: ' + state.rates.usdt + ')');
-                    }
-                } else if (isManual) {
-                    showToast('Sin conexión o API no disponible. Toca las tasas para editar.', true);
-                }
-
-                isFetchingRates = false;
-                btn.disabled = false;
-                icon.classList.remove('spin');
             }
 
             /* ---------- NAVEGACIÓN ---------- */
             function switchTab(tabName) {
-                currentTab = tabName;
+                ui.tab = tabName;
                 document.querySelectorAll('.tab-panel').forEach(function (panel) {
                     panel.classList.toggle('active', panel.id === 'tab-' + tabName);
                 });
                 document.querySelectorAll('.nav-btn').forEach(function (btn) {
                     btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
                 });
-
                 if (tabName === 'arbitraje') {
-                    document.getElementById('sell-usdt-rate').value = state.rates.usdt;
-                    updateSellPreview();
-                } else if (tabName === 'ajustes') {
+                    var sr = byId('sell-usdt-rate');
+                    if (sr && !sr.value) sr.value = state.rates.usdt.toFixed(2);
+                    renderArbUI();
+                }
+                if (tabName === 'ajustes') {
                     renderSettings();
                 }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo(0, 0);
             }
 
-            /* ---------- ARBITRAJE ---------- */
-            function getArbConfig(mode) {
-                const f = state.fees;
-                if (mode === 'bdv_interv') {
-                    const netFactor = Math.max(0, 1 - (f.cardBdv + f.binance) / 100);
-                    return { name: 'BDV Intervención', bank: 'bdv', buyPct: f.intervencion, cardPct: f.cardBdv, binPct: f.binance, netFactor: netFactor };
-                }
-                if (mode === 'bnc_menudeo') {
-                    const netFactor = Math.max(0, 1 - (f.cardBnc + f.binance) / 100);
-                    return { name: 'BNC Menudeo', bank: 'bnc', buyPct: f.menudeo, cardPct: f.cardBnc, binPct: f.binance, netFactor: netFactor };
-                }
-                const netFactor = Math.max(0, 1 - (f.cardBnc + f.binance) / 100);
-                return { name: 'BNC Intervención', bank: 'bnc', buyPct: f.intervencion, cardPct: f.cardBnc, binPct: f.binance, netFactor: netFactor };
-            }
-
-            function updateArbModeTexts() {
-                ['bnc_interv', 'bdv_interv', 'bnc_menudeo'].forEach(function (m) {
-                    const c = getArbConfig(m);
-                    document.getElementById('desc-' + m).textContent = 'BCV +' + c.buyPct + '% • Tarjeta ' + c.cardPct + '% + Binance ' + c.binPct + '%';
-                    document.getElementById('pct-' + m).textContent = (c.netFactor * 100).toFixed(1) + '%';
-                });
-            }
-
-            function selectArbMode(mode) {
-                currentArbMode = mode;
-                document.querySelectorAll('.arb-mode-card').forEach(function (card) {
-                    card.classList.toggle('selected', card.getAttribute('data-arb-mode') === mode);
-                });
-                const cfg = getArbConfig(mode);
-                document.getElementById('arb-selected-bank-name').textContent = cfg.bank.toUpperCase();
-                updateArbCalculation();
-            }
-
-            function updateArbCalculation() {
-                const amount = toNum(document.getElementById('arb-usd-input').value, 0);
-                const cfg = getArbConfig(currentArbMode);
-                const bcv = state.rates.bcv;
-                const usdt = state.rates.usdt;
-
-                const costBs = amount * bcv * (1 + cfg.buyPct / 100);
-                const netUsdt = amount * cfg.netFactor;
-                const valBs = netUsdt * usdt;
-                const profitBs = valBs - costBs;
-                const profitUsdt = usdt > 0 ? profitBs / usdt : 0;
-                const roi = costBs > 0 ? (profitBs / costBs) * 100 : 0;
-
-                document.getElementById('calc-buy-pct').textContent = '+' + cfg.buyPct + '%';
-                document.getElementById('calc-net-pct').textContent = (cfg.netFactor * 100).toFixed(1) + '%';
-                document.getElementById('calc-cost-bs').textContent = fmtBs(costBs);
-                document.getElementById('calc-net-usdt').textContent = fmtUsd(netUsdt, 'USDT');
-                document.getElementById('calc-val-bs').textContent = fmtBs(valBs);
-                document.getElementById('calc-profit-bs').textContent = fmtBs(profitBs);
-                document.getElementById('calc-profit-usdt').textContent = fmtUsd(profitUsdt, 'USDT');
-                document.getElementById('calc-profit-roi').textContent = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '% retorno';
-
-                const banner = document.getElementById('calc-profit-banner');
-                banner.classList.toggle('negative', profitBs < 0);
-            }
-
-            function saveArbitraje() {
-                const amount = toNum(document.getElementById('arb-usd-input').value, 0);
-                if (amount <= 0) {
-                    showToast('Ingresa un monto en dólares mayor a 0', true);
-                    return;
-                }
-                const cfg = getArbConfig(currentArbMode);
-                const deduct = document.getElementById('arb-deduct-bank').checked;
-                const bcv = state.rates.bcv;
-                const usdt = state.rates.usdt;
-
-                const costBs = amount * bcv * (1 + cfg.buyPct / 100);
-                const netUsdt = amount * cfg.netFactor;
-                const profitBs = (netUsdt * usdt) - costBs;
-                const profitUsdt = usdt > 0 ? profitBs / usdt : 0;
-
-                state.balances.binance += netUsdt;
-                if (deduct) {
-                    state.balances[cfg.bank] -= costBs;
-                }
-
-                state.transactions.unshift({
-                    id: String(Date.now()),
-                    type: 'arbitraje',
-                    bank: cfg.bank,
-                    deductedBank: deduct,
-                    grossUsd: amount,
-                    netUsdt: netUsdt,
-                    costBs: costBs,
-                    profitBs: profitBs,
-                    profitUsdt: profitUsdt,
-                    date: todayISO(),
-                    desc: 'Compra ' + fmtUsd(amount) + ' (' + cfg.name + ')'
-                });
-
-                saveState();
-                renderAll();
-                document.getElementById('arb-usd-input').value = '';
-                updateArbCalculation();
-                showToast('+' + fmtUsd(netUsdt, 'USDT') + ' sumados a Binance');
-            }
-
-            function updateSellPreview() {
-                const usdtAmt = toNum(document.getElementById('sell-usdt-amount').value, 0);
-                const rate = toNum(document.getElementById('sell-usdt-rate').value, state.rates.usdt);
-                document.getElementById('sell-preview-bs').textContent = fmtBs(usdtAmt * rate);
-            }
-
-            function saveSellUsdt() {
-                const usdtAmt = toNum(document.getElementById('sell-usdt-amount').value, 0);
-                const rate = toNum(document.getElementById('sell-usdt-rate').value, 0);
-                const bank = document.getElementById('sell-bank').value;
-                const date = document.getElementById('sell-date').value || todayISO();
-
-                if (usdtAmt <= 0 || rate <= 0) {
-                    showToast('Ingresa un monto y tasa válidos', true);
-                    return;
-                }
-
-                const bsAmt = usdtAmt * rate;
-                state.balances.binance -= usdtAmt;
-                state.balances[bank] += bsAmt;
-
-                state.transactions.unshift({
-                    id: String(Date.now()),
-                    type: 'venta_usdt',
-                    bank: bank,
-                    usdtAmount: usdtAmt,
-                    rate: rate,
-                    bsAmount: bsAmt,
-                    date: date,
-                    desc: 'Venta ' + fmtUsd(usdtAmt, 'USDT') + ' → ' + ACCOUNT_LABELS[bank]
-                });
-
-                saveState();
-                renderAll();
-                document.getElementById('sell-usdt-amount').value = '';
-                updateSellPreview();
-                showToast('Venta registrada: +' + fmtBs(bsAmt));
-            }
-
-            /* ---------- MOVIMIENTOS NORMALES ---------- */
-            function selectMovType(type) {
-                currentMovType = type;
-                const btnIng = document.getElementById('subtab-mov-ing');
-                const btnEgr = document.getElementById('subtab-mov-egr');
-                const submitBtn = document.getElementById('btn-submit-mov');
-
-                if (type === 'ingreso') {
-                    btnIng.className = 'seg-btn active-emerald';
-                    btnEgr.className = 'seg-btn';
-                    submitBtn.textContent = 'Guardar Ingreso';
-                    submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-                    submitBtn.style.color = '#022c22';
-                } else {
-                    btnIng.className = 'seg-btn';
-                    btnEgr.className = 'seg-btn active-red';
-                    submitBtn.textContent = 'Guardar Egreso';
-                    submitBtn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
-                    submitBtn.style.color = '#ffffff';
-                }
-
-                const catSel = document.getElementById('mov-category');
-                catSel.innerHTML = CATEGORIES[type].map(function (c) {
-                    return '<option value="' + c + '">' + c + '</option>';
-                }).join('');
-            }
-
-            function updateMovAccountUI() {
-                const acc = document.getElementById('mov-account').value;
-                const isBs = acc === 'bnc' || acc === 'bdv';
-                document.getElementById('mov-currency-lbl').textContent = isBs ? 'Bs' : (acc === 'binance' ? 'USDT' : '$ USD');
-                document.getElementById('bcv-conv-container').classList.toggle('hidden', !isBs);
-            }
-
-            function saveNormalMov(e) {
-                e.preventDefault();
-                const account = document.getElementById('mov-account').value;
-                const category = document.getElementById('mov-category').value;
-                const amount = toNum(document.getElementById('mov-amount').value, 0);
-                const desc = document.getElementById('mov-desc').value.trim() || category;
-                const date = document.getElementById('mov-date').value || todayISO();
-
-                if (amount <= 0) {
-                    showToast('Ingresa un monto mayor a 0', true);
-                    return;
-                }
-
-                if (currentMovType === 'ingreso') {
-                    state.balances[account] += amount;
-                } else {
-                    state.balances[account] -= amount;
-                }
-
-                state.transactions.unshift({
-                    id: String(Date.now()),
-                    type: currentMovType,
-                    account: account,
-                    category: category,
-                    amount: amount,
-                    desc: desc,
-                    date: date
-                });
-
-                saveState();
-                renderAll();
-                document.getElementById('mov-amount').value = '';
-                document.getElementById('mov-bcv-quick').value = '';
-                document.getElementById('mov-desc').value = '';
-                showToast(currentMovType === 'ingreso' ? 'Ingreso guardado' : 'Egreso guardado');
-            }
-
-            /* ---------- RENDER HISTORIAL Y ELIMINACIÓN ---------- */
-            function renderTxCard(tx, allowDelete) {
-                let badgeClass = 'ing', badgeText = 'Ingreso', amountHtml = '', subText = '';
-
-                if (tx.type === 'arbitraje') {
-                    badgeClass = 'arb';
-                    badgeText = 'Arbitraje';
-                    amountHtml = '<span class="tx-amount" style="color:var(--amber);">+' + fmtUsd(tx.netUsdt, 'USDT') + '</span>';
-                    subText = 'Costo: ' + fmtBs(tx.costBs) + ' • Ganancia: ' + fmtUsd(tx.profitUsdt);
-                } else if (tx.type === 'venta_usdt') {
-                    badgeClass = 'ven';
-                    badgeText = 'Venta USDT';
-                    amountHtml = '<span class="tx-amount" style="color:var(--emerald);">+' + fmtBs(tx.bsAmount) + '</span>';
-                    subText = '-' + fmtUsd(tx.usdtAmount, 'USDT') + ' a ' + tx.rate + ' Bs';
-                } else if (tx.type === 'ingreso') {
-                    const isBs = tx.account === 'bnc' || tx.account === 'bdv';
-                    badgeClass = 'ing';
-                    badgeText = 'Ingreso';
-                    amountHtml = '<span class="tx-amount" style="color:var(--emerald);">+' + (isBs ? fmtBs(tx.amount) : fmtUsd(tx.amount, tx.account === 'binance' ? 'USDT' : '')) + '</span>';
-                    subText = ACCOUNT_LABELS[tx.account] + ' • ' + tx.category;
-                } else {
-                    const isBs = tx.account === 'bnc' || tx.account === 'bdv';
-                    badgeClass = 'egr';
-                    badgeText = 'Egreso';
-                    amountHtml = '<span class="tx-amount" style="color:#f87171;">-' + (isBs ? fmtBs(tx.amount) : fmtUsd(tx.amount, tx.account === 'binance' ? 'USDT' : '')) + '</span>';
-                    subText = ACCOUNT_LABELS[tx.account] + ' • ' + tx.category;
-                }
-
-                const delBtn = allowDelete
-                    ? '<button type="button" class="btn-del-tx" data-del-tx="' + tx.id + '" aria-label="Eliminar movimiento">🗑</button>'
-                    : '';
-
-                return (
-                    '<div class="tx-item">' +
-                        '<div class="tx-left">' +
-                            '<div class="tx-badges">' +
-                                '<span class="tx-badge ' + badgeClass + '">' + badgeText + '</span>' +
-                                '<span class="tx-date">' + escapeHtml(tx.date) + '</span>' +
-                            '</div>' +
-                            '<div class="tx-desc">' + escapeHtml(tx.desc) + '</div>' +
-                            '<div class="tx-sub">' + subText + '</div>' +
-                        '</div>' +
-                        '<div class="tx-right">' + amountHtml + delBtn + '</div>' +
-                    '</div>'
-                );
-            }
-
-            function renderRecentTransactions() {
-                const box = document.getElementById('recent-tx-list');
-                const slice = state.transactions.slice(0, 3);
-                if (slice.length === 0) {
-                    box.innerHTML = '<div class="empty-state">Aún no hay movimientos registrados.</div>';
-                    return;
-                }
-                box.innerHTML = slice.map(function (tx) { return renderTxCard(tx, false); }).join('');
-            }
-
-            function renderFullTransactions() {
-                const box = document.getElementById('full-tx-list');
-                const filtered = state.transactions.filter(function (tx) {
-                    if (currentFilter === 'all') return true;
-                    if (currentFilter === 'arbitraje') return tx.type === 'arbitraje' || tx.type === 'venta_usdt';
-                    return tx.type === currentFilter;
-                });
-                document.getElementById('tx-total-count').textContent = filtered.length + (filtered.length === 1 ? ' registro' : ' registros');
-
-                if (filtered.length === 0) {
-                    box.innerHTML = '<div class="empty-state">No hay movimientos en esta categoría.</div>';
-                    return;
-                }
-                box.innerHTML = filtered.map(function (tx) { return renderTxCard(tx, true); }).join('');
-            }
-
-            function deleteTransaction(id) {
-                const idx = state.transactions.findIndex(function (t) { return t.id === id; });
-                if (idx === -1) return;
-                const tx = state.transactions[idx];
-
-                if (tx.type === 'arbitraje') {
-                    state.balances.binance -= tx.netUsdt;
-                    if (tx.deductedBank) state.balances[tx.bank] += tx.costBs;
-                } else if (tx.type === 'venta_usdt') {
-                    state.balances.binance += tx.usdtAmount;
-                    state.balances[tx.bank] -= tx.bsAmount;
-                } else if (tx.type === 'ingreso') {
-                    state.balances[tx.account] -= tx.amount;
-                } else if (tx.type === 'egreso') {
-                    state.balances[tx.account] += tx.amount;
-                }
-
-                state.transactions.splice(idx, 1);
-                saveState();
-                renderAll();
-                showToast('Movimiento eliminado y saldo revertido');
-            }
-
-            /* ---------- AJUSTES Y RESPALDO ---------- */
-            function renderSettings() {
-                document.getElementById('chk-auto-rates').checked = Boolean(state.autoUpdateRates);
-                document.getElementById('sel-usdt-source').value = state.usdtSource || 'auto';
-
-                const isUsdt = state.efectivoMode !== 'BCV';
-                document.getElementById('btn-ef-usdt').className = 'seg-btn' + (isUsdt ? ' active-amber' : '');
-                document.getElementById('btn-ef-bcv').className = 'seg-btn' + (!isUsdt ? ' active-emerald' : '');
-
-                document.getElementById('fee-interv').value = state.fees.intervencion;
-                document.getElementById('fee-menudeo').value = state.fees.menudeo;
-                document.getElementById('fee-card-bnc').value = state.fees.cardBnc;
-                document.getElementById('fee-card-bdv').value = state.fees.cardBdv;
-                document.getElementById('fee-binance').value = state.fees.binance;
-            }
-
-            function exportJSON() {
-                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
+            /* ---------- EXPORTAR / IMPORTAR ---------- */
+            function downloadFile(content, filename, mime) {
+                var blob = new Blob([content], { type: mime });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
                 a.href = url;
-                a.download = 'respaldo-finanzas-ve-' + todayISO() + '.json';
+                a.download = filename;
+                document.body.appendChild(a);
                 a.click();
-                URL.revokeObjectURL(url);
-                showToast('Respaldo JSON descargado');
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
             }
 
-            function importJSON(e) {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function (evt) {
-                    try {
-                        const data = JSON.parse(evt.target.result);
-                        if (!data || !data.balances || !data.rates) throw new Error('Inválido');
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-                        state = loadState();
-                        renderAll();
-                        renderSettings();
-                        showToast('Respaldo importado correctamente');
-                    } catch (err) {
-                        showToast('Archivo JSON inválido', true);
-                    }
-                    e.target.value = '';
-                };
-                reader.readAsText(file);
-            }
-
-            function exportCSV() {
-                if (state.transactions.length === 0) {
-                    showToast('No hay movimientos para exportar', true);
-                    return;
-                }
-                const headers = ['Fecha', 'Tipo', 'Descripcion', 'Cuenta', 'Monto', 'Moneda', 'Ganancia_USDT'];
-                const rows = state.transactions.map(function (tx) {
-                    const desc = '"' + String(tx.desc || '').replace(/"/g, '""') + '"';
-                    if (tx.type === 'arbitraje') {
-                        return [tx.date, 'Arbitraje', desc, tx.bank.toUpperCase(), tx.netUsdt.toFixed(2), 'USDT', tx.profitUsdt.toFixed(2)];
-                    }
-                    if (tx.type === 'venta_usdt') {
-                        return [tx.date, 'Venta_USDT', desc, tx.bank.toUpperCase(), tx.bsAmount.toFixed(2), 'Bs', '0'];
-                    }
-                    const cur = (tx.account === 'bnc' || tx.account === 'bdv') ? 'Bs' : (tx.account === 'binance' ? 'USDT' : 'USD');
-                    return [tx.date, tx.type.toUpperCase(), desc, ACCOUNT_LABELS[tx.account], tx.amount.toFixed(2), cur, '0'];
-                });
-                const csv = '\uFEFF' + [headers.join(','), ...rows.map(function (r) { return r.join(','); })].join('\n');
-                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'historial-finanzas-ve-' + todayISO() + '.csv';
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('Historial CSV exportado');
-            }
-
-            /* ---------- MODALES ---------- */
-            function openModal(id) {
-                document.getElementById(id).classList.add('open');
-            }
-
-            function closeModal(id) {
-                document.getElementById(id).classList.remove('open');
-            }
-
-            function openRatesModal(focusField) {
-                document.getElementById('input-modal-bcv').value = state.rates.bcv;
-                document.getElementById('input-modal-usdt').value = state.rates.usdt;
-                openModal('modal-rates');
-                setTimeout(function () {
-                    const el = document.getElementById(focusField === 'usdt' ? 'input-modal-usdt' : 'input-modal-bcv');
-                    if (el) el.focus();
-                }, 60);
-            }
-
-            function openAdjustModal(account) {
-                adjustingAccount = account;
-                const unit = (account === 'bnc' || account === 'bdv') ? 'Bs' : (account === 'binance' ? 'USDT' : 'USD ($)');
-                document.getElementById('adjust-title').textContent = 'Ajustar ' + ACCOUNT_LABELS[account];
-                document.getElementById('adjust-label').textContent = 'Saldo exacto en ' + unit;
-                document.getElementById('input-modal-adjust').value = state.balances[account];
-                openModal('modal-adjust');
-                setTimeout(function () {
-                    document.getElementById('input-modal-adjust').focus();
-                }, 60);
-            }
-
-            function openConfirm(title, msg, onOk) {
-                document.getElementById('confirm-title').textContent = title;
-                document.getElementById('confirm-msg').textContent = msg;
-                confirmCallback = onOk;
-                openModal('modal-confirm');
-            }
-
-            /* ---------- INICIALIZACIÓN Y EVENT LISTENERS ---------- */
-            document.addEventListener('DOMContentLoaded', function () {
-                // Fechas por defecto
-                document.getElementById('mov-date').value = todayISO();
-                document.getElementById('sell-date').value = todayISO();
-
-                // Navegación inferior
-                document.querySelectorAll('.nav-btn').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        switchTab(btn.getAttribute('data-tab'));
-                    });
-                });
-
-                document.getElementById('btn-see-all-tx').addEventListener('click', function () {
-                    switchTab('movimientos');
-                });
-
-                // Cabecera: actualizar y editar tasas
-                document.getElementById('btn-refresh-rates').addEventListener('click', function () {
-                    actualizarTasasOnline(true);
-                });
-                document.getElementById('btn-edit-bcv').addEventListener('click', function () {
-                    openRatesModal('bcv');
-                });
-                document.getElementById('btn-edit-usdt').addEventListener('click', function () {
-                    openRatesModal('usdt');
-                });
-
-                // Botones lápiz de las 4 fuentes
-                document.querySelectorAll('[data-adjust]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        openAdjustModal(btn.getAttribute('data-adjust'));
-                    });
-                });
-
-                // Arbitraje: sub-pestañas
-                document.getElementById('subtab-arb-buy').addEventListener('click', function () {
-                    this.className = 'seg-btn active-emerald';
-                    document.getElementById('subtab-arb-sell').className = 'seg-btn';
-                    document.getElementById('arb-buy-view').classList.remove('hidden');
-                    document.getElementById('arb-sell-view').classList.add('hidden');
-                });
-                document.getElementById('subtab-arb-sell').addEventListener('click', function () {
-                    this.className = 'seg-btn active-amber';
-                    document.getElementById('subtab-arb-buy').className = 'seg-btn';
-                    document.getElementById('arb-buy-view').classList.add('hidden');
-                    document.getElementById('arb-sell-view').classList.remove('hidden');
-                    document.getElementById('sell-usdt-rate').value = state.rates.usdt;
-                    updateSellPreview();
-                });
-
-                // Arbitraje: modalidades y cálculo en vivo
-                document.querySelectorAll('.arb-mode-card').forEach(function (card) {
-                    card.addEventListener('click', function () {
-                        selectArbMode(card.getAttribute('data-arb-mode'));
-                    });
-                });
-                document.getElementById('arb-usd-input').addEventListener('input', updateArbCalculation);
-                document.getElementById('btn-save-arb').addEventListener('click', saveArbitraje);
-
-                // Venta USDT
-                document.getElementById('sell-usdt-amount').addEventListener('input', updateSellPreview);
-                document.getElementById('sell-usdt-rate').addEventListener('input', updateSellPreview);
-                document.getElementById('btn-save-sell').addEventListener('click', saveSellUsdt);
-
-                // Movimientos
-                document.getElementById('subtab-mov-ing').addEventListener('click', function () { selectMovType('ingreso'); });
-                document.getElementById('subtab-mov-egr').addEventListener('click', function () { selectMovType('egreso'); });
-                document.getElementById('mov-account').addEventListener('change', updateMovAccountUI);
-                document.getElementById('btn-apply-bcv-conv').addEventListener('click', function () {
-                    const amt = toNum(document.getElementById('mov-bcv-quick').value, 0);
-                    const convType = document.getElementById('mov-conv-type').value;
-                    const rate = convType === 'usdt' ? state.rates.usdt : state.rates.bcv;
-                    if (amt > 0 && rate > 0) {
-                        document.getElementById('mov-amount').value = (amt * rate).toFixed(2);
-                    }
-                });
-                document.getElementById('form-mov').addEventListener('submit', saveNormalMov);
-
-                // Filtros historial
-                document.querySelectorAll('#tx-filters .filter-chip').forEach(function (chip) {
-                    chip.addEventListener('click', function () {
-                        currentFilter = chip.getAttribute('data-filter');
-                        document.querySelectorAll('#tx-filters .filter-chip').forEach(function (c) {
-                            c.classList.toggle('active', c === chip);
+            /* ---------- INICIALIZACIÓN Y EVENTOS ---------- */
+            function init() {
+                try {
+                    // Navegación inferior (delegación)
+                    document.querySelectorAll('.nav-btn').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            switchTab(btn.getAttribute('data-tab'));
                         });
-                        renderFullTransactions();
                     });
-                });
 
-                // Delegación para eliminar movimientos
-                document.getElementById('full-tx-list').addEventListener('click', function (e) {
-                    const btn = e.target.closest('[data-del-tx]');
-                    if (!btn) return;
-                    const id = btn.getAttribute('data-del-tx');
-                    openConfirm(
-                        'Eliminar movimiento',
-                        'Al eliminar este registro, los saldos de las cuentas afectadas se revertirán automáticamente.',
-                        function () { deleteTransaction(id); }
-                    );
-                });
+                    on('btn-go-movimientos', 'click', function () {
+                        switchTab('movimientos');
+                    });
 
-                // Ajustes
-                document.getElementById('chk-auto-rates').addEventListener('change', function () {
-                    state.autoUpdateRates = this.checked;
-                    saveState();
-                    showToast(this.checked ? 'Actualización automática activada' : 'Actualización automática desactivada');
-                });
-                document.getElementById('sel-usdt-source').addEventListener('change', function () {
-                    state.usdtSource = this.value;
-                    saveState();
-                    showToast('Fuente preferida de USDT guardada');
-                });
-                document.getElementById('btn-ef-bcv').addEventListener('click', function () {
-                    state.efectivoMode = 'BCV';
-                    saveState();
-                    renderAll();
-                    renderSettings();
-                    showToast('Efectivo valorado a tasa BCV');
-                });
-                document.getElementById('btn-save-fees').addEventListener('click', function () {
-                    state.fees = {
-                        intervencion: Math.max(0, toNum(document.getElementById('fee-interv').value, DEFAULT_FEES.intervencion)),
-                        menudeo: Math.max(0, toNum(document.getElementById('fee-menudeo').value, DEFAULT_FEES.menudeo)),
-                        cardBnc: Math.max(0, toNum(document.getElementById('fee-card-bnc').value, DEFAULT_FEES.cardBnc)),
-                        cardBdv: Math.max(0, toNum(document.getElementById('fee-card-bdv').value, DEFAULT_FEES.cardBdv)),
-                        binance: Math.max(0, toNum(document.getElementById('fee-binance').value, DEFAULT_FEES.binance))
-                    };
-                    saveState();
-                    renderAll();
-                    showToast('Comisiones actualizadas');
-                });
-                document.getElementById('btn-reset-fees').addEventListener('click', function () {
-                    state.fees = { ...DEFAULT_FEES };
-                    saveState();
-                    renderAll();
-                    renderSettings();
-                    showToast('Comisiones restauradas');
-                });
-                document.getElementById('btn-export-json').addEventListener('click', exportJSON);
-                document.getElementById('input-import-json').addEventListener('change', importJSON);
-                document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
-                document.getElementById('btn-reset-all').addEventListener('click', function () {
-                    openConfirm(
-                        'Reiniciar todos los datos',
-                        'Se borrarán todos los saldos y movimientos guardados. Esta acción no se puede deshacer.',
-                        function () {
-                            state = cloneDefault();
+                    // Cabecera: actualizar tasas y modal tasas
+                    on('btn-refresh-rates', 'click', function () {
+                        updateRatesOnline(true);
+                    });
+
+                    function openRatesModal() {
+                        if (byId('input-modal-bcv')) byId('input-modal-bcv').value = state.rates.bcv;
+                        if (byId('input-modal-usdt')) byId('input-modal-usdt').value = state.rates.usdt;
+                        openModal('modal-rates');
+                    }
+                    on('btn-edit-bcv', 'click', openRatesModal);
+                    on('btn-edit-usdt', 'click', openRatesModal);
+
+                    on('btn-save-rates', 'click', function () {
+                        var bcv = parsePos(byId('input-modal-bcv').value, 0);
+                        var usdt = parsePos(byId('input-modal-usdt').value, 0);
+                        if (bcv <= 0 || usdt <= 0) {
+                            showToast('Ingresa tasas válidas mayores a 0', true);
+                            return;
+                        }
+                        state.rates.bcv = bcv;
+                        state.rates.usdt = usdt;
+                        state.rates.status = 'Editado manualmente · ' + timeOnlyStr();
+                        saveState();
+                        renderAll();
+                        closeModal('modal-rates');
+                        showToast('Tasas actualizadas');
+                    });
+
+                    // Inicio: editar saldos de las 4 fuentes
+                    document.querySelectorAll('[data-edit-account]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var acc = btn.getAttribute('data-edit-account');
+                            ui.editingAccount = acc;
+                            var cur = (acc === 'bnc' || acc === 'bdv') ? 'Bs' : (acc === 'binance' ? 'USDT' : '$');
+                            if (byId('modal-balance-title')) byId('modal-balance-title').textContent = 'Editar saldo de ' + ACCOUNT_NAMES[acc];
+                            if (byId('modal-balance-label')) byId('modal-balance-label').textContent = 'Nuevo saldo (' + cur + ')';
+                            if (byId('input-modal-balance')) byId('input-modal-balance').value = state.balances[acc];
+                            openModal('modal-balance');
+                        });
+                    });
+
+                    on('btn-save-balance', 'click', function () {
+                        var val = parseNum(byId('input-modal-balance').value, NaN);
+                        if (!Number.isFinite(val)) {
+                            showToast('Ingresa un número válido', true);
+                            return;
+                        }
+                        if (ui.editingAccount) {
+                            state.balances[ui.editingAccount] = val;
                             saveState();
                             renderAll();
-                            renderSettings();
-                            showToast('Datos reiniciados');
+                            closeModal('modal-balance');
+                            showToast('Saldo de ' + ACCOUNT_NAMES[ui.editingAccount] + ' actualizado');
                         }
-                    );
-                });
-
-                // Modales: cerrar y guardar
-                document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        closeModal(btn.getAttribute('data-close-modal'));
                     });
-                });
-                document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
-                    overlay.addEventListener('click', function (e) {
-                        if (e.target === overlay) closeModal(overlay.id);
+
+                    // Inicio: botón rápido de modo Efectivo / Divisas
+                    on('btn-toggle-cash-home', 'click', function () {
+                        setCashMode(state.cashMode === 'bcv' ? 'usdt' : 'bcv');
                     });
-                });
-                document.getElementById('btn-save-rates').addEventListener('click', function () {
-                    const bcv = toPositiveNum(document.getElementById('input-modal-bcv').value, 0);
-                    const usdt = toPositiveNum(document.getElementById('input-modal-usdt').value, 0);
-                    if (!bcv || !usdt) {
-                        showToast('Ingresa tasas válidas mayores a 0', true);
-                        return;
-                    }
-                    state.rates.bcv = bcv;
-                    state.rates.usdt = usdt;
-                    state.rates.updatedAt = 'Editado manualmente · ' + timeNowStr();
-                    saveState();
-                    renderAll();
-                    closeModal('modal-rates');
-                    showToast('Tasas actualizadas');
-                });
-                document.getElementById('btn-save-adjust').addEventListener('click', function () {
-                    const val = Number(document.getElementById('input-modal-adjust').value);
-                    if (!Number.isFinite(val)) {
-                        showToast('Ingresa un número válido', true);
-                        return;
-                    }
-                    state.balances[adjustingAccount] = val;
-                    saveState();
-                    renderAll();
-                    closeModal('modal-adjust');
-                    showToast('Saldo de ' + ACCOUNT_LABELS[adjustingAccount] + ' actualizado');
-                });
-                document.getElementById('btn-confirm-ok').addEventListener('click', function () {
-                    closeModal('modal-confirm');
-                    if (typeof confirmCallback === 'function') {
-                        confirmCallback();
-                        confirmCallback = null;
-                    }
-                });
 
-                // Render inicial
-                selectMovType('ingreso');
-                updateMovAccountUI();
-                selectArbMode('bnc_interv');
-                renderAll();
+                    // Arbitraje: subtabs
+                    on('btn-arb-tab-buy', 'click', function () {
+                        ui.arbSubtab = 'buy';
+                        byId('btn-arb-tab-buy').className = 'seg-btn active-emerald';
+                        byId('btn-arb-tab-sell').className = 'seg-btn';
+                        byId('arb-buy-section').classList.remove('hidden');
+                        byId('arb-sell-section').classList.add('hidden');
+                    });
 
-                if (state.autoUpdateRates) {
-                    actualizarTasasOnline(false);
+                    on('btn-arb-tab-sell', 'click', function () {
+                        ui.arbSubtab = 'sell';
+                        byId('btn-arb-tab-buy').className = 'seg-btn';
+                        byId('btn-arb-tab-sell').className = 'seg-btn active-amber';
+                        byId('arb-buy-section').classList.add('hidden');
+                        byId('arb-sell-section').classList.remove('hidden');
+                        var sr = byId('sell-usdt-rate');
+                        if (sr && !sr.value) sr.value = state.rates.usdt.toFixed(2);
+                        renderArbUI();
+                    });
+
+                    // Arbitraje: selección de modalidad
+                    document.querySelectorAll('[data-arb-mode]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            ui.arbMode = btn.getAttribute('data-arb-mode');
+                            renderArbUI();
+                        });
+                    });
+
+                    on('arb-usd-amount', 'input', renderArbUI);
+
+                    on('btn-register-arb', 'click', function () {
+                        var usd = parsePos(byId('arb-usd-amount').value, 0);
+                        if (usd <= 0) {
+                            showToast('Ingresa un monto de $ comprados mayor a 0', true);
+                            return;
+                        }
+                        var cfg = getArbConfig(ui.arbMode);
+                        var costBs = usd * state.rates.bcv * (1 + cfg.buyFee / 100);
+                        var netFactor = Math.max(0, 1 - (cfg.cardFee + cfg.binFee) / 100);
+                        var netUsdt = usd * netFactor;
+                        var deduct = byId('arb-deduct-bank') ? byId('arb-deduct-bank').checked : true;
+
+                        state.balances.binance += netUsdt;
+                        if (deduct) {
+                            state.balances[cfg.bank] -= costBs;
+                        }
+
+                        state.transactions.unshift({
+                            id: String(Date.now()),
+                            type: 'arbitraje',
+                            bank: cfg.bank,
+                            usdBought: usd,
+                            costBs: costBs,
+                            netUsdt: netUsdt,
+                            bankDeducted: deduct,
+                            desc: cfg.label + ' ($' + fmtNum(usd) + ')',
+                            date: nowStr()
+                        });
+
+                        byId('arb-usd-amount').value = '';
+                        saveState();
+                        renderAll();
+                        showToast('Arbitraje registrado: +' + fmtUsd(netUsdt, 'USDT') + ' en Binance');
+                    });
+
+                    // Venta USDT
+                    document.querySelectorAll('[data-sell-bank]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            ui.sellBank = btn.getAttribute('data-sell-bank');
+                            document.querySelectorAll('[data-sell-bank]').forEach(function (b) {
+                                b.className = 'seg-btn' + (b.getAttribute('data-sell-bank') === ui.sellBank ? ' active-sky' : '');
+                            });
+                        });
+                    });
+
+                    on('sell-usdt-amount', 'input', renderArbUI);
+                    on('sell-usdt-rate', 'input', renderArbUI);
+
+                    on('btn-register-sell', 'click', function () {
+                        var usdtAmt = parsePos(byId('sell-usdt-amount').value, 0);
+                        var rate = parsePos(byId('sell-usdt-rate').value, 0);
+                        if (usdtAmt <= 0 || rate <= 0) {
+                            showToast('Ingresa cantidad de USDT y tasa válidas', true);
+                            return;
+                        }
+                        var totalBs = usdtAmt * rate;
+                        state.balances.binance -= usdtAmt;
+                        state.balances[ui.sellBank] += totalBs;
+
+                        state.transactions.unshift({
+                            id: String(Date.now()),
+                            type: 'venta_usdt',
+                            bank: ui.sellBank,
+                            usdtSold: usdtAmt,
+                            rate: rate,
+                            totalBs: totalBs,
+                            desc: 'Venta USDT a ' + ACCOUNT_NAMES[ui.sellBank] + ' (Bs ' + fmtNum(rate) + ')',
+                            date: nowStr()
+                        });
+
+                        byId('sell-usdt-amount').value = '';
+                        saveState();
+                        renderAll();
+                        showToast('Venta registrada: +' + fmtBs(totalBs) + ' en ' + ACCOUNT_NAMES[ui.sellBank]);
+                    });
+
+                    // Movimientos: Ingreso / Egreso
+                    on('btn-mov-ingreso', 'click', function () {
+                        ui.movType = 'ingreso';
+                        renderMovUI();
+                    });
+                    on('btn-mov-egreso', 'click', function () {
+                        ui.movType = 'egreso';
+                        renderMovUI();
+                    });
+
+                    // Movimientos: 4 fuentes
+                    document.querySelectorAll('[data-mov-source]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            ui.movSource = btn.getAttribute('data-mov-source');
+                            renderMovUI();
+                        });
+                    });
+
+                    // Movimientos: conversor rápido bidireccional
+                    on('btn-mov-convert', 'click', function () {
+                        var amt = parsePos(byId('mov-conv-input').value, 0);
+                        if (amt <= 0) {
+                            showToast('Ingresa un monto para convertir', true);
+                            return;
+                        }
+                        var mode = byId('mov-conv-mode').value;
+                        var isBs = (ui.movSource === 'bnc' || ui.movSource === 'bdv');
+                        var rate = mode === 'bcv' ? state.rates.bcv : state.rates.usdt;
+                        if (rate <= 0) return;
+
+                        var res = isBs ? (amt * rate) : (amt / rate);
+                        byId('mov-amount').value = res.toFixed(2);
+                        showToast('Monto convertido automáticamente');
+                    });
+
+                    // Movimientos: guardar
+                    on('btn-save-mov', 'click', function () {
+                        var amount = parsePos(byId('mov-amount').value, 0);
+                        if (amount <= 0) {
+                            showToast('Ingresa un monto válido mayor a 0', true);
+                            return;
+                        }
+                        var desc = (byId('mov-desc').value || '').trim();
+                        if (!desc) {
+                            desc = (ui.movType === 'ingreso' ? 'Ingreso en ' : 'Egreso en ') + ACCOUNT_NAMES[ui.movSource];
+                        }
+
+                        if (ui.movType === 'ingreso') {
+                            state.balances[ui.movSource] += amount;
+                        } else {
+                            state.balances[ui.movSource] -= amount;
+                        }
+
+                        state.transactions.unshift({
+                            id: String(Date.now()),
+                            type: ui.movType,
+                            account: ui.movSource,
+                            amount: amount,
+                            desc: desc,
+                            date: nowStr()
+                        });
+
+                        byId('mov-amount').value = '';
+                        byId('mov-conv-input').value = '';
+                        byId('mov-desc').value = '';
+                        saveState();
+                        renderAll();
+                        showToast((ui.movType === 'ingreso' ? 'Ingreso' : 'Egreso') + ' guardado en ' + ACCOUNT_NAMES[ui.movSource]);
+                    });
+
+                    // Historial: filtros
+                    document.querySelectorAll('[data-filter]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            ui.txFilter = btn.getAttribute('data-filter');
+                            document.querySelectorAll('[data-filter]').forEach(function (b) {
+                                b.classList.toggle('active', b.getAttribute('data-filter') === ui.txFilter);
+                            });
+                            renderTransactions();
+                        });
+                    });
+
+                    // Historial: delegación para botón Eliminar
+                    on('full-tx-list', 'click', function (e) {
+                        var btn = e.target.closest('[data-delete-tx]');
+                        if (!btn) return;
+                        var txId = btn.getAttribute('data-delete-tx');
+                        openConfirm(
+                            'Eliminar movimiento',
+                            '¿Deseas eliminar este registro? Los saldos afectados se revertirán automáticamente.',
+                            function () { deleteTransaction(txId); }
+                        );
+                    });
+
+                    // Ajustes: modo Efectivo / Divisas
+                    document.querySelectorAll('[data-cash-mode]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            setCashMode(btn.getAttribute('data-cash-mode'));
+                        });
+                    });
+
+                    // Ajustes: auto-update y fuente USDT
+                    on('chk-auto-rates', 'change', function () {
+                        state.autoUpdateRates = !!this.checked;
+                        saveState();
+                        showToast(state.autoUpdateRates ? 'Actualización automática activada' : 'Actualización automática desactivada');
+                    });
+
+                    on('sel-usdt-source', 'change', function () {
+                        state.usdtSource = this.value;
+                        saveState();
+                        showToast('Fuente USDT guardada');
+                    });
+
+                    // Ajustes: comisiones
+                    on('btn-save-fees', 'click', function () {
+                        state.fees = {
+                            interv: Math.max(0, parseNum(byId('fee-interv').value, DEFAULT_FEES.interv)),
+                            menudeo: Math.max(0, parseNum(byId('fee-menudeo').value, DEFAULT_FEES.menudeo)),
+                            cardBnc: Math.max(0, parseNum(byId('fee-card-bnc').value, DEFAULT_FEES.cardBnc)),
+                            cardBdv: Math.max(0, parseNum(byId('fee-card-bdv').value, DEFAULT_FEES.cardBdv)),
+                            binance: Math.max(0, parseNum(byId('fee-binance').value, DEFAULT_FEES.binance))
+                        };
+                        saveState();
+                        renderAll();
+                        showToast('Comisiones guardadas');
+                    });
+
+                    on('btn-reset-fees', 'click', function () {
+                        state.fees = {
+                            interv: DEFAULT_FEES.interv,
+                            menudeo: DEFAULT_FEES.menudeo,
+                            cardBnc: DEFAULT_FEES.cardBnc,
+                            cardBdv: DEFAULT_FEES.cardBdv,
+                            binance: DEFAULT_FEES.binance
+                        };
+                        saveState();
+                        renderAll();
+                        showToast('Comisiones restauradas por defecto');
+                    });
+
+                    // Ajustes: Respaldo JSON / CSV / Borrar todo
+                    on('btn-export-json', 'click', function () {
+                        downloadFile(JSON.stringify(state, null, 2), 'finanzas-ve-respaldo.json', 'application/json');
+                        showToast('Respaldo JSON descargado');
+                    });
+
+                    on('btn-import-json-trigger', 'click', function () {
+                        var inp = byId('input-import-json');
+                        if (inp) inp.click();
+                    });
+
+                    on('input-import-json', 'change', function (e) {
+                        var file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        var reader = new FileReader();
+                        reader.onload = function (ev) {
+                            try {
+                                var imported = JSON.parse(ev.target.result);
+                                if (!imported || !imported.balances || !imported.rates) {
+                                    throw new Error('Formato inválido');
+                                }
+                                localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
+                                state = loadState();
+                                renderAll();
+                                showToast('Respaldo importado correctamente');
+                            } catch (err) {
+                                showToast('El archivo JSON no es un respaldo válido', true);
+                            }
+                            e.target.value = '';
+                        };
+                        reader.readAsText(file);
+                    });
+
+                    on('btn-export-csv', 'click', function () {
+                        var rows = [['Fecha', 'Tipo', 'Cuenta', 'Descripcion', 'Monto']];
+                        state.transactions.forEach(function (tx) {
+                            var amt = tx.type === 'arbitraje' ? tx.netUsdt : (tx.type === 'venta_usdt' ? tx.totalBs : tx.amount);
+                            var acc = tx.account || tx.bank || '';
+                            rows.push([
+                                '"' + String(tx.date || '').replace(/"/g, '""') + '"',
+                                '"' + String(tx.type || '') + '"',
+                                '"' + String(ACCOUNT_NAMES[acc] || acc) + '"',
+                                '"' + String(tx.desc || '').replace(/"/g, '""') + '"',
+                                String(amt || 0)
+                            ]);
+                        });
+                        var csv = '\uFEFF' + rows.map(function (r) { return r.join(','); }).join('\n');
+                        downloadFile(csv, 'finanzas-ve-historial.csv', 'text/csv;charset=utf-8;');
+                        showToast('Historial CSV descargado');
+                    });
+
+                    on('btn-clear-all', 'click', function () {
+                        openConfirm(
+                            'Borrar todos los datos',
+                            'Se eliminarán todos tus saldos, movimientos y configuraciones para empezar desde cero. ¿Deseas continuar?',
+                            function () {
+                                state = makeDefaultState();
+                                saveState();
+                                renderAll();
+                                showToast('Todos los datos fueron borrados');
+                            }
+                        );
+                    });
+
+                    // Cierre de modales y confirmación
+                    document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            closeModal(btn.getAttribute('data-close-modal'));
+                        });
+                    });
+
+                    document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+                        overlay.addEventListener('click', function (e) {
+                            if (e.target === overlay) closeModal(overlay.id);
+                        });
+                    });
+
+                    on('btn-confirm-accept', 'click', function () {
+                        closeModal('modal-confirm');
+                        if (typeof ui.confirmAction === 'function') {
+                            var fn = ui.confirmAction;
+                            ui.confirmAction = null;
+                            fn();
+                        }
+                    });
+
+                    // Render inicial
+                    renderAll();
+                    if (state.autoUpdateRates) {
+                        updateRatesOnline(false);
+                    }
+                } catch (err) {
+                    console.error('Error crítico al iniciar:', err);
                 }
-            });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
         })();
     </script>
 </body>
 </html>
-```
